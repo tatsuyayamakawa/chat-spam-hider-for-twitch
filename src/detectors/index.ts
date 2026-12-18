@@ -1,20 +1,35 @@
+import type { UserHistory } from '../shared/history';
 import type { Settings } from '../shared/settings';
 import { detectEmoteFlood, detectEmoteRepeat, detectEmoteVariety } from './emotes';
 import { detectMixedRepeat } from './mixedRepeat';
 import { detectRepeatChar } from './repeatChar';
 import { detectRepeatPhrase } from './repeatPhrase';
 import { detectRepeatWord } from './repeatWord';
+import { contentSignature } from './tokenKeys';
 import type { ParsedMessage } from './types';
 
 export type Reason =
   | 'emoteFlood' | 'emoteRepeat' | 'emoteVariety'
-  | 'repeatChar' | 'repeatWord' | 'repeatPhrase' | 'mixedRepeat';
+  | 'repeatChar' | 'repeatWord' | 'repeatPhrase' | 'mixedRepeat'
+  | 'userBurst';
 
-/** 有効な検知を軽い順に実行し、最初に当たった理由を返す。当たらなければnull。 */
-export function detect(msg: ParsedMessage, s: Settings): Reason | null {
+/**
+ * 有効な検知を軽い順に実行し、最初に当たった理由を返す。当たらなければnull。
+ * history は連投検知用。内容に関わらず(他の理由で隠す場合も)履歴へ記録する。
+ */
+export function detect(msg: ParsedMessage, s: Settings, history?: UserHistory): Reason | null {
   if (!s.enabled) return null;
   const d = s.detectors;
   const t = s.thresholds;
+
+  // 連投判定は履歴の記録が副作用なので、結果に関わらず先に実行する
+  let burst = false;
+  if (d.userBurst && history) {
+    const sig = contentSignature(msg);
+    if (sig) {
+      burst = history.record(msg.userKey, sig, msg.receivedAt, t.userBurstWindowSec * 1000) >= t.userBurstCount;
+    }
+  }
 
   if (msg.emoteIds.length > 0) {
     if (d.emoteFlood && detectEmoteFlood(msg, t.emoteMax)) return 'emoteFlood';
@@ -31,5 +46,5 @@ export function detect(msg: ParsedMessage, s: Settings): Reason | null {
   }
 
   if (d.mixedRepeat && detectMixedRepeat(msg, t.mixedRepeat)) return 'mixedRepeat';
-  return null;
+  return burst ? 'userBurst' : null;
 }

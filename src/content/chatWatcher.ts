@@ -6,7 +6,7 @@ type Handler = (messageEl: Element, rowEl: HTMLElement) => void;
  * チャットコンテナを待ち受け、新着コメントだけをhandlerへ渡す。
  * SPA遷移でコンテナが差し替わったら自動で張り直す。
  */
-export function watchChat(handler: Handler): () => void {
+export function watchChat(handler: Handler, onReset?: () => void): () => void {
   let container: Element | null = null;
   let chatObserver: MutationObserver | null = null;
   const seen = new WeakSet<Element>();
@@ -19,6 +19,7 @@ export function watchChat(handler: Handler): () => void {
   };
 
   const attach = (el: Element) => {
+    if (container) onReset?.(); // 別のチャットに切り替わった
     chatObserver?.disconnect();
     container = el;
     chatObserver = new MutationObserver((records) => {
@@ -34,6 +35,7 @@ export function watchChat(handler: Handler): () => void {
     else if (!el && container) {
       chatObserver?.disconnect();
       container = null;
+      onReset?.();
     }
   });
   rootObserver.observe(document.body, { childList: true, subtree: true });
