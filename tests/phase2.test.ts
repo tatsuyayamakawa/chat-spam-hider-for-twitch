@@ -40,9 +40,6 @@ describe('通常コメントは検知しない', () => {
   ])('%s', (t) => expect(r(t)).toBeNull());
 });
 
-it('全体OFFなら何も検知しない', () => {
-  expect(detect(msg('ｗｗｗｗｗｗｗｗｗ'), { ...DEFAULT_SETTINGS, enabled: false })).toBeNull();
-});
 it('個別OFFが効く', () => {
   const s = { ...DEFAULT_SETTINGS, detectors: { ...DEFAULT_SETTINGS.detectors, repeatChar: false } };
   expect(detect(msg('ｗｗｗｗｗｗｗｗｗ'), s)).toBeNull();

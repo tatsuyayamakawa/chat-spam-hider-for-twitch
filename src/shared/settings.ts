@@ -24,13 +24,11 @@ export interface Thresholds {
 }
 
 export interface Settings {
-  enabled: boolean;
   detectors: Detectors;
   thresholds: Thresholds;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
-  enabled: true,
   detectors: {
     repeatPhrase: true, repeatWord: true, repeatChar: true, repeatDense: true,
     emoteRepeat: true, emoteVariety: true, emoteFlood: true, mixedRepeat: true, userBurst: true,
@@ -61,18 +59,16 @@ export const THRESHOLD_RANGE: Record<keyof Thresholds, { min: number; max: numbe
  * 設定画面は、現在の閾値がどれかと一致すればそれを、どれとも違えば「カスタム」と表示する。
  */
 export type PresetId = 'loose' | 'standard' | 'strict';
-export const PRESETS: Record<PresetId, { label: string; thresholds: Thresholds }> = {
+export const PRESETS: Record<PresetId, { thresholds: Thresholds }> = {
   loose: {
-    label: 'ゆるめ(誤検知を減らす)',
     thresholds: {
       phraseRepeat: 4, wordRepeat: 5, charRun: 12, denseRatioPct: 60,
       emoteRepeat: 7, emoteVarietyKinds: 8, emoteMax: 15, mixedRepeat: 4,
       userBurstCount: 4, userBurstWindowSec: 20,
     },
   },
-  standard: { label: '標準', thresholds: DEFAULT_SETTINGS.thresholds },
+  standard: { thresholds: DEFAULT_SETTINGS.thresholds },
   strict: {
-    label: '強め(より多く隠す)',
     thresholds: {
       phraseRepeat: 2, wordRepeat: 3, charRun: 5, denseRatioPct: 40,
       emoteRepeat: 3, emoteVarietyKinds: 4, emoteMax: 6, mixedRepeat: 2,
@@ -97,7 +93,6 @@ const isObj = (v: unknown): v is Record<string, unknown> => typeof v === 'object
 export function sanitizeSettings(raw: unknown): Settings {
   const out: Settings = structuredClone(DEFAULT_SETTINGS);
   if (!isObj(raw)) return out;
-  if (typeof raw.enabled === 'boolean') out.enabled = raw.enabled;
   if (isObj(raw.detectors)) {
     for (const k of Object.keys(out.detectors) as (keyof Detectors)[]) {
       const v = raw.detectors[k];

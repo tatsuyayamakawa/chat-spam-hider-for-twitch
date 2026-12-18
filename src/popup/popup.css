@@ -1,0 +1,33 @@
+/* ツールバーのポップアップ(幅440px。高さは内容に応じて最大600pxまででスクロール) */
+:root {
+  --bg: #f4f2f8; --card: #fff; --fg: #1f1b29; --muted: #6b6578; --line: #e3deec;
+  --accent: #7c3aed; --danger: #c0262d;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #14111b; --card: #1e1a29; --fg: #ece8f5; --muted: #a39cb5; --line: #332d44; --accent: #a78bfa; --danger: #f07178; }
+}
+* { box-sizing: border-box; }
+body { width: 440px; margin: 0; background: var(--bg); color: var(--fg); font: 14px/1.55 system-ui, "Hiragino Sans", "Yu Gothic UI", sans-serif; }
+main { padding: 12px 12px 16px; }
+h2 { margin: 0 0 4px; font-size: 15px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 10px; padding: 10px 14px; margin-bottom: 10px; }
+.switch-row { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+.switch-row input { width: 18px; height: 18px; accent-color: var(--accent); flex: none; }
+.title { font-weight: 600; }
+.rule { padding: 9px 0; border-top: 1px solid var(--line); }
+.rule:first-child { border-top: 0; }
+.desc { margin: 2px 0 6px 28px; color: var(--muted); font-size: 12px; line-height: 1.5; }
+.fields { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 4px 0 0 28px; }
+.field { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; }
+.field input { width: 64px; padding: 3px 6px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--fg); font: inherit; }
+.field input:focus-visible, .switch-row input:focus-visible, button:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.unit { color: var(--muted); }
+.rule.off .desc, .rule.off .fields { opacity: .45; }
+.preset-row { display: flex; align-items: center; gap: 12px; }
+.preset-row select { padding: 5px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--fg); font: inherit; }
+#preset-card .desc { margin: 6px 0 0; }
+footer { display: flex; align-items: center; gap: 16px; margin-top: 4px; }
+button.danger { padding: 7px 14px; border: 1px solid var(--danger); border-radius: 8px; background: transparent; color: var(--danger); font: inherit; cursor: pointer; }
+button.danger:hover { background: color-mix(in srgb, var(--danger) 12%, transparent); }
+#status { color: var(--accent); font-size: 13px; }

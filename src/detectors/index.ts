@@ -19,7 +19,6 @@ export type Reason =
  * history は連投検知用。内容に関わらず(他の理由で隠す場合も)履歴へ記録する。
  */
 export function detect(msg: ParsedMessage, s: Settings, history?: UserHistory): Reason | null {
-  if (!s.enabled) return null;
   const d = s.detectors;
   const t = s.thresholds;
 

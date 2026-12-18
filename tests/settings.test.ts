@@ -20,7 +20,7 @@ describe('sanitizeSettings', () => {
     expect(s.thresholds.wordRepeat).toBe(2);
     expect(s.thresholds.userBurstWindowSec).toBe(13);
   });
-  it('型が違う値・NaNは無視する', () => {
+  it('型が違う値・NaN・未知の項目(旧版のenabled等)は無視する', () => {
     const s = sanitizeSettings({ enabled: 'yes', detectors: { repeatWord: 1 }, thresholds: { charRun: '5', emoteMax: NaN } });
     expect(s).toEqual(DEFAULT_SETTINGS);
   });
@@ -39,12 +39,12 @@ describe('storage', () => {
 
   it('保存→読み込みで同じ値が返る', async () => {
     const s = structuredClone(DEFAULT_SETTINGS);
-    s.enabled = false; s.thresholds.charRun = 15;
+    s.detectors.repeatWord = false; s.thresholds.charRun = 15;
     await saveSettings(s);
     expect(await loadSettings()).toEqual(s);
   });
   it('初期化で既定値に戻り、保存値も消える', async () => {
-    await saveSettings({ ...DEFAULT_SETTINGS, enabled: false });
+    await saveSettings({ ...DEFAULT_SETTINGS, detectors: { ...DEFAULT_SETTINGS.detectors, userBurst: false } });
     expect(await resetSettings()).toEqual(DEFAULT_SETTINGS);
     expect(mem[STORAGE_KEY]).toBeUndefined();
     expect(await loadSettings()).toEqual(DEFAULT_SETTINGS);

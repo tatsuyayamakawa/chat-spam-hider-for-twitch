@@ -1,0 +1,161 @@
+{
+  "appName": {
+    "message": "Twitch Spam Hider"
+  },
+  "appDescription": {
+    "message": "Hides spam and repeated Twitch chat comments, in your own browser only."
+  },
+  "actionTitle": {
+    "message": "Twitch Spam Hider settings"
+  },
+  "pageTitle": {
+    "message": "Twitch Spam Hider Settings"
+  },
+  "rulesTitle": {
+    "message": "Detection rules"
+  },
+  "presetLabel": {
+    "message": "Sensitivity"
+  },
+  "presetDesc": {
+    "message": "Choosing one switches all the numbers below at once. Rule on/off switches are not changed. You can still fine-tune each number."
+  },
+  "presetLoose": {
+    "message": "Loose (fewer false positives)"
+  },
+  "presetStandard": {
+    "message": "Standard"
+  },
+  "presetStrict": {
+    "message": "Strict (hides more)"
+  },
+  "presetCustom": {
+    "message": "Custom (adjusted individually)"
+  },
+  "resetButton": {
+    "message": "Reset settings"
+  },
+  "resetConfirm": {
+    "message": "Reset all settings to their defaults?"
+  },
+  "saved": {
+    "message": "Saved"
+  },
+  "resetDone": {
+    "message": "Reset to defaults"
+  },
+  "rule_repeatPhrase_title": {
+    "message": "Repeated phrase"
+  },
+  "rule_repeatPhrase_desc": {
+    "message": "A comment that is one phrase repeated, e.g. \"Hello! Hello! Hello!\"."
+  },
+  "rule_repeatWord_title": {
+    "message": "Repeated word"
+  },
+  "rule_repeatWord_desc": {
+    "message": "The same space-separated word many times, even with other words in between."
+  },
+  "rule_repeatChar_title": {
+    "message": "Repeated character or symbol"
+  },
+  "rule_repeatChar_desc": {
+    "message": "Mostly one repeated character, e.g. \"wwwwwwww\" or \"!!!!!!!!\". Drawn-out Japanese vowels (e.g. きたああああ) only count from twice the length."
+  },
+  "rule_repeatDense_title": {
+    "message": "Partial repetition"
+  },
+  "rule_repeatDense_desc": {
+    "message": "Long comments that pile up the same phrases, e.g. \"Nice play! Great stream! Nice play! Great stream! Nice play…\". Counts even if the whole comment is not one exact repeat."
+  },
+  "rule_emoteRepeat_title": {
+    "message": "Repeated emote"
+  },
+  "rule_emoteRepeat_desc": {
+    "message": "The same emote many times in one comment."
+  },
+  "rule_emoteVariety_title": {
+    "message": "Many different emotes"
+  },
+  "rule_emoteVariety_desc": {
+    "message": "Many different emotes lined up in one comment."
+  },
+  "rule_emoteFlood_title": {
+    "message": "Emote flood"
+  },
+  "rule_emoteFlood_desc": {
+    "message": "Too many emotes in total in one comment."
+  },
+  "rule_mixedRepeat_title": {
+    "message": "Repeated text + emote pattern"
+  },
+  "rule_mixedRepeat_desc": {
+    "message": "A sequence of text and emotes that repeats, e.g. \"Hello Kappa Hello Kappa …\"."
+  },
+  "rule_userBurst_title": {
+    "message": "Same user posting repeatedly"
+  },
+  "rule_userBurst_desc": {
+    "message": "Hides a user's comment once they post the same thing the set number of times within the time window."
+  },
+  "field_phraseRepeat_label": {
+    "message": "Repeat count"
+  },
+  "field_phraseRepeat_unit": {
+    "message": "or more"
+  },
+  "field_wordRepeat_label": {
+    "message": "Repeat count"
+  },
+  "field_wordRepeat_unit": {
+    "message": "or more"
+  },
+  "field_charRun_label": {
+    "message": "Consecutive characters"
+  },
+  "field_charRun_unit": {
+    "message": "or more"
+  },
+  "field_denseRatioPct_label": {
+    "message": "Overlap"
+  },
+  "field_denseRatioPct_unit": {
+    "message": "% or more"
+  },
+  "field_emoteRepeat_label": {
+    "message": "Same emote count"
+  },
+  "field_emoteRepeat_unit": {
+    "message": "or more"
+  },
+  "field_emoteVarietyKinds_label": {
+    "message": "Different emotes"
+  },
+  "field_emoteVarietyKinds_unit": {
+    "message": "kinds or more"
+  },
+  "field_emoteMax_label": {
+    "message": "Emotes per comment"
+  },
+  "field_emoteMax_unit": {
+    "message": "or more"
+  },
+  "field_mixedRepeat_label": {
+    "message": "Repeat count"
+  },
+  "field_mixedRepeat_unit": {
+    "message": "or more"
+  },
+  "field_userBurstCount_label": {
+    "message": "Identical posts"
+  },
+  "field_userBurstCount_unit": {
+    "message": "or more"
+  },
+  "field_userBurstWindowSec_label": {
+    "message": "Within"
+  },
+  "field_userBurstWindowSec_unit": {
+    "message": "seconds"
+  }
+}

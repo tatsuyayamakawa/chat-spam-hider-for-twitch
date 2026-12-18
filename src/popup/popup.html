@@ -1,0 +1,31 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title data-i18n="pageTitle"></title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <main>
+    <section class="card" id="preset-card">
+      <label class="preset-row">
+        <span class="title" data-i18n="presetLabel"></span>
+        <select id="preset"></select>
+      </label>
+      <p class="desc" data-i18n="presetDesc"></p>
+    </section>
+
+    <section class="card" id="rules" aria-labelledby="rules-title">
+      <h2 id="rules-title" data-i18n="rulesTitle"></h2>
+      <div id="rule-list"></div>
+    </section>
+
+    <footer>
+      <button type="button" id="reset" class="danger" data-i18n="resetButton"></button>
+      <span id="status" role="status" aria-live="polite"></span>
+    </footer>
+  </main>
+  <script src="popup.js"></script>
+</body>
+</html>

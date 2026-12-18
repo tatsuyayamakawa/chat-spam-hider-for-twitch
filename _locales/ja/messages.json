@@ -1,0 +1,161 @@
+{
+  "appName": {
+    "message": "Twitch Spam Hider"
+  },
+  "appDescription": {
+    "message": "Twitchチャットの連投・スパムコメントを自分のブラウザ上だけで非表示にします。"
+  },
+  "actionTitle": {
+    "message": "Twitch Spam Hider の設定"
+  },
+  "pageTitle": {
+    "message": "Twitch Spam Hider 設定"
+  },
+  "rulesTitle": {
+    "message": "検知ルール"
+  },
+  "presetLabel": {
+    "message": "検知の強さ"
+  },
+  "presetDesc": {
+    "message": "選ぶと、下の各ルールの数値がまとめて切り替わります。ルールのON/OFFは変わりません。数値は個別にも調整できます。"
+  },
+  "presetLoose": {
+    "message": "ゆるめ(誤検知を減らす)"
+  },
+  "presetStandard": {
+    "message": "標準"
+  },
+  "presetStrict": {
+    "message": "強め(より多く隠す)"
+  },
+  "presetCustom": {
+    "message": "カスタム(個別に調整済み)"
+  },
+  "resetButton": {
+    "message": "設定を初期化"
+  },
+  "resetConfirm": {
+    "message": "すべての設定を初期状態に戻します。よろしいですか?"
+  },
+  "saved": {
+    "message": "保存しました"
+  },
+  "resetDone": {
+    "message": "初期化しました"
+  },
+  "rule_repeatPhrase_title": {
+    "message": "同じ文章の繰り返し"
+  },
+  "rule_repeatPhrase_desc": {
+    "message": "「こんにちは！こんにちは！こんにちは！」のように、文章全体が繰り返しのもの。"
+  },
+  "rule_repeatWord_title": {
+    "message": "同じ単語の繰り返し"
+  },
+  "rule_repeatWord_desc": {
+    "message": "空白で区切られた同じ単語が多いもの。間に別の単語が挟まっていても対象。"
+  },
+  "rule_repeatChar_title": {
+    "message": "同じ文字・記号の連続"
+  },
+  "rule_repeatChar_desc": {
+    "message": "「ｗｗｗｗｗｗｗｗ」「！！！！！！！！」など、本文の大半が同じ文字のもの。「きたああああ」のように声を伸ばす表現は、指定の2倍の長さから対象にします。"
+  },
+  "rule_repeatDense_title": {
+    "message": "部分的な繰り返し"
+  },
+  "rule_repeatDense_desc": {
+    "message": "「ナイスプレイ最高ナイスプレイ！ナイスプレイ最高ナイスプレイ…」のように、同じ語句を何度も並べた長いコメント。全体が同じ繰り返しでなくても、内容の重複が多ければ対象。"
+  },
+  "rule_emoteRepeat_title": {
+    "message": "同じスタンプの繰り返し"
+  },
+  "rule_emoteRepeat_desc": {
+    "message": "同じスタンプ(エモート)が何度も入っているもの。"
+  },
+  "rule_emoteVariety_title": {
+    "message": "異なるスタンプの大量投稿"
+  },
+  "rule_emoteVariety_desc": {
+    "message": "種類の違うスタンプを大量に並べたもの。"
+  },
+  "rule_emoteFlood_title": {
+    "message": "スタンプの大量投稿"
+  },
+  "rule_emoteFlood_desc": {
+    "message": "1つのコメントに含まれるスタンプの総数が多いもの。"
+  },
+  "rule_mixedRepeat_title": {
+    "message": "文章とスタンプの繰り返し"
+  },
+  "rule_mixedRepeat_desc": {
+    "message": "「こんにちは Kappa こんにちは Kappa …」のように、並びごと繰り返しているもの。"
+  },
+  "rule_userBurst_title": {
+    "message": "同一ユーザーの連投"
+  },
+  "rule_userBurst_desc": {
+    "message": "同じ人が短時間に同じ内容を投稿したとき、規定回数目から非表示にします。"
+  },
+  "field_phraseRepeat_label": {
+    "message": "繰り返し回数"
+  },
+  "field_phraseRepeat_unit": {
+    "message": "回以上"
+  },
+  "field_wordRepeat_label": {
+    "message": "繰り返し回数"
+  },
+  "field_wordRepeat_unit": {
+    "message": "回以上"
+  },
+  "field_charRun_label": {
+    "message": "連続する文字数"
+  },
+  "field_charRun_unit": {
+    "message": "文字以上"
+  },
+  "field_denseRatioPct_label": {
+    "message": "重複の割合"
+  },
+  "field_denseRatioPct_unit": {
+    "message": "%以上"
+  },
+  "field_emoteRepeat_label": {
+    "message": "同じスタンプの数"
+  },
+  "field_emoteRepeat_unit": {
+    "message": "個以上"
+  },
+  "field_emoteVarietyKinds_label": {
+    "message": "スタンプの種類数"
+  },
+  "field_emoteVarietyKinds_unit": {
+    "message": "種類以上"
+  },
+  "field_emoteMax_label": {
+    "message": "スタンプ数の上限"
+  },
+  "field_emoteMax_unit": {
+    "message": "個以上"
+  },
+  "field_mixedRepeat_label": {
+    "message": "繰り返し回数"
+  },
+  "field_mixedRepeat_unit": {
+    "message": "回以上"
+  },
+  "field_userBurstCount_label": {
+    "message": "同じ内容の投稿回数"
+  },
+  "field_userBurstCount_unit": {
+    "message": "回目から"
+  },
+  "field_userBurstWindowSec_label": {
+    "message": "判定する時間"
+  },
+  "field_userBurstWindowSec_unit": {
+    "message": "秒以内"
+  }
+}
