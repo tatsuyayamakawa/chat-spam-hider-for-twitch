@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Twitch Spam Hider 設定</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Twitch Spam Hider</h1>
+      <p class="lead">スパム・連投コメントを、あなたのブラウザ上だけで非表示にします。変更は自動で保存され、開いているTwitchにもすぐ反映されます。</p>
+    </header>
+
+    <section class="card master">
+      <label class="switch-row">
+        <input type="checkbox" id="enabled">
+        <span class="title">拡張機能を有効にする</span>
+      </label>
+    </section>
+
+    <section class="card" id="rules" aria-labelledby="rules-title">
+      <h2 id="rules-title">検知ルール</h2>
+      <div id="rule-list"></div>
+    </section>
+
+    <footer>
+      <button type="button" id="reset" class="danger">設定を初期化</button>
+      <span id="status" role="status" aria-live="polite"></span>
+    </footer>
+  </main>
+  <script src="options.js"></script>
+</body>
+</html>

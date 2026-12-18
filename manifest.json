@@ -5,6 +5,7 @@
   "description": "Twitchチャットの連投・スパムコメントを自分のブラウザ上だけで非表示にします。",
   "permissions": ["storage"],
   "host_permissions": ["https://www.twitch.tv/*"],
+  "options_ui": { "page": "options.html", "open_in_tab": true },
   "content_scripts": [
     {
       "matches": ["https://www.twitch.tv/*"],

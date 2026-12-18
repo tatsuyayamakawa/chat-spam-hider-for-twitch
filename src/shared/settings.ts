@@ -1,27 +1,30 @@
-/** 設定。フェーズ5でChrome Storage連携を追加する。現状はデフォルト値のみ。 */
+export interface Detectors {
+  repeatPhrase: boolean; // 同じ文章の繰り返し(A-1/A-4)
+  repeatWord: boolean; // 同じ単語の繰り返し(A-2)
+  repeatChar: boolean; // 同じ文字・記号の連続(A-3)
+  emoteRepeat: boolean; // 同じスタンプの繰り返し(B-1)
+  emoteVariety: boolean; // 異なるスタンプの大量投稿(B-2)
+  emoteFlood: boolean; // スタンプの大量投稿(B-3)
+  mixedRepeat: boolean; // 文章とスタンプの繰り返し(A-5)
+  userBurst: boolean; // 同一ユーザーの連投(C)
+}
+
+export interface Thresholds {
+  phraseRepeat: number; // 文章がN回以上繰り返されたら検知
+  wordRepeat: number; // 同一単語がN回以上
+  charRun: number; // 同一文字がN個以上連続
+  emoteRepeat: number; // 同一スタンプがN回以上
+  emoteVarietyKinds: number; // 異なるスタンプがN種類以上
+  emoteMax: number; // コメント内のスタンプ総数がN個以上
+  mixedRepeat: number; // 文章+スタンプの並びがN回以上繰り返し
+  userBurstCount: number; // 同一ユーザーが同じ内容をN回以上投稿(N回目から非表示)
+  userBurstWindowSec: number; // 連投とみなす時間窓(秒)
+}
+
 export interface Settings {
   enabled: boolean;
-  detectors: {
-    repeatPhrase: boolean; // 同じ文章の繰り返し(A-1/A-4)
-    repeatWord: boolean; // 同じ単語の繰り返し(A-2)
-    repeatChar: boolean; // 同じ文字・記号の連続(A-3)
-    emoteRepeat: boolean; // 同じスタンプの繰り返し(B-1)
-    emoteVariety: boolean; // 異なるスタンプの大量投稿(B-2)
-    emoteFlood: boolean; // スタンプの大量投稿(B-3)
-    mixedRepeat: boolean; // 文章とスタンプの繰り返し(A-5)
-    userBurst: boolean; // 同一ユーザーの連投(C)
-  };
-  thresholds: {
-    phraseRepeat: number; // 文章がN回以上繰り返されたら検知
-    wordRepeat: number; // 同一単語がN回以上
-    charRun: number; // 同一文字がN個以上連続
-    emoteRepeat: number; // 同一スタンプがN回以上
-    emoteVarietyKinds: number; // 異なるスタンプがN種類以上
-    emoteMax: number; // コメント内のスタンプ総数がN個以上
-    mixedRepeat: number; // 文章+スタンプの並びがN回以上繰り返し
-    userBurstCount: number; // 同一ユーザーが同じ内容をN回以上投稿(N回目から非表示)
-    userBurstWindowSec: number; // 連投とみなす時間窓(秒)
-  };
+  detectors: Detectors;
+  thresholds: Thresholds;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -36,3 +39,58 @@ export const DEFAULT_SETTINGS: Settings = {
     userBurstCount: 3, userBurstWindowSec: 30,
   },
 };
+
+/** 設定画面の入力範囲。保存値の検証(sanitize)にも使う。 */
+export const THRESHOLD_RANGE: Record<keyof Thresholds, { min: number; max: number }> = {
+  phraseRepeat: { min: 2, max: 10 },
+  wordRepeat: { min: 2, max: 10 },
+  charRun: { min: 3, max: 30 },
+  emoteRepeat: { min: 2, max: 20 },
+  emoteVarietyKinds: { min: 2, max: 30 },
+  emoteMax: { min: 2, max: 50 },
+  mixedRepeat: { min: 2, max: 10 },
+  userBurstCount: { min: 2, max: 10 },
+  userBurstWindowSec: { min: 5, max: 300 },
+};
+
+export const STORAGE_KEY = 'tshSettings';
+
+const isObj = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null;
+
+/** 保存値(未知の形・古いバージョン・壊れた値)を安全なSettingsへ整える。欠けた項目は既定値。 */
+export function sanitizeSettings(raw: unknown): Settings {
+  const out: Settings = structuredClone(DEFAULT_SETTINGS);
+  if (!isObj(raw)) return out;
+  if (typeof raw.enabled === 'boolean') out.enabled = raw.enabled;
+  if (isObj(raw.detectors)) {
+    for (const k of Object.keys(out.detectors) as (keyof Detectors)[]) {
+      const v = raw.detectors[k];
+      if (typeof v === 'boolean') out.detectors[k] = v;
+    }
+  }
+  if (isObj(raw.thresholds)) {
+    for (const k of Object.keys(out.thresholds) as (keyof Thresholds)[]) {
+      const v = raw.thresholds[k];
+      if (typeof v === 'number' && Number.isFinite(v)) {
+        const { min, max } = THRESHOLD_RANGE[k];
+        out.thresholds[k] = Math.min(max, Math.max(min, Math.round(v)));
+      }
+    }
+  }
+  return out;
+}
+
+export async function loadSettings(): Promise<Settings> {
+  const res = await chrome.storage.local.get(STORAGE_KEY);
+  return sanitizeSettings(res[STORAGE_KEY]);
+}
+
+export async function saveSettings(s: Settings): Promise<void> {
+  await chrome.storage.local.set({ [STORAGE_KEY]: sanitizeSettings(s) });
+}
+
+/** 初期化: 保存値を削除して既定値に戻す。 */
+export async function resetSettings(): Promise<Settings> {
+  await chrome.storage.local.remove(STORAGE_KEY);
+  return structuredClone(DEFAULT_SETTINGS);
+}
