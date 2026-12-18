@@ -29,6 +29,12 @@ Chromeで `chrome://extensions` → デベロッパーモードをON → 「パ�
 日本語と英語に対応しています。表示はChromeの表示言語に自動で合わせます(日本語以外は英語)。
 文言は `_locales/ja/messages.json` と `_locales/en/messages.json`。キーの過不足はテスト(`tests/i18n.test.ts`)で検査されます。
 
+## ストア登録
+掲載文・権限の説明・プライバシーポリシー案・スクリーンショットは `store/` にあります(手順は `store/listing.md`)。
+```sh
+npm run package    # ストアにアップロードする twitch-spam-hider-v<version>.zip を作る
+```
+
 ## 開発
 ```sh
 npm run watch      # 監視ビルド
@@ -37,4 +43,5 @@ npm run typecheck
 ```
 - TwitchのDOM依存は `src/content/selectors.ts` と `messageParser.ts` に集約。変更時はここを直す(調査メモ: `docs/dom-notes.md`)。
 - 判定ロジックは `src/detectors/` にDOM非依存の純粋関数として機能ごとに分離。
+- アイコンは `python3 scripts/make-icons.py` で再生成(紫と白の2色)。ストア用画像は `store/tools/make-assets.mjs`。
 - コミットメッセージのプレフィックス: `feat:` / `fix:` / `refactor:` / `chore:`
