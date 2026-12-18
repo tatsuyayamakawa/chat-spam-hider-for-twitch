@@ -1,5 +1,22 @@
 # Chat Spam Hider for Twitch
 
+A Chrome extension (Manifest V3) that hides spam and repeated comments in Twitch chat — **only in your own browser**.
+No AI and no external APIs: all detection runs locally in JavaScript. Nothing is collected or sent anywhere ([Privacy Policy](PRIVACY.md)).
+
+**Features**
+- 9 detection rules, each with its own ON/OFF: repeated phrase / word / character, partial repetition, same emote repeated, many different emotes, emote flood, text + emote repetition, and same-user bursts.
+- Adjustable thresholds and sensitivity presets (loose / standard / strict), applied instantly from the toolbar popup.
+- Lightweight: only newly added messages are checked, and hiding is done with CSS only (the DOM is never removed).
+- English and Japanese UI (follows Chrome's display language).
+
+**Install from source:** `npm install && npm run build`, then load the `dist/` folder via `chrome://extensions` (Developer mode → Load unpacked).
+
+[日本語の説明は下にあります ↓](#日本語)
+
+---
+
+<a id="日本語"></a>
+
 Twitchチャットの連投・スパムコメントを、**自分のブラウザ上だけで**非表示にするChrome拡張(Manifest V3)。
 AI・外部APIは使わず、すべてブラウザ内のJavaScriptで判定します。
 
@@ -45,3 +62,6 @@ npm run typecheck
 - 判定ロジックは `src/detectors/` にDOM非依存の純粋関数として機能ごとに分離。
 - アイコンは `python3 scripts/make-icons.py` で再生成(紫と白の2色)。ストア用画像は `store/tools/make-assets.mjs`。
 - コミットメッセージのプレフィックス: `feat:` / `fix:` / `refactor:` / `chore:`
+
+## プライバシー
+[PRIVACY.md](PRIVACY.md) を参照してください。
