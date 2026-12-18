@@ -1,15 +1,15 @@
 {
   "appName": {
-    "message": "Twitch Spam Hider"
+    "message": "Chat Spam Hider for Twitch"
   },
   "appDescription": {
     "message": "Hides spam and repeated Twitch chat comments, in your own browser only."
   },
   "actionTitle": {
-    "message": "Twitch Spam Hider settings"
+    "message": "Chat Spam Hider for Twitch settings"
   },
   "pageTitle": {
-    "message": "Twitch Spam Hider Settings"
+    "message": "Chat Spam Hider for Twitch Settings"
   },
   "rulesTitle": {
     "message": "Detection rules"

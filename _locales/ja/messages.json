@@ -1,15 +1,15 @@
 {
   "appName": {
-    "message": "Twitch Spam Hider"
+    "message": "Chat Spam Hider for Twitch"
   },
   "appDescription": {
     "message": "Twitchチャットの連投・スパムコメントを自分のブラウザ上だけで非表示にします。"
   },
   "actionTitle": {
-    "message": "Twitch Spam Hider の設定"
+    "message": "Chat Spam Hider for Twitch の設定"
   },
   "pageTitle": {
-    "message": "Twitch Spam Hider 設定"
+    "message": "Chat Spam Hider for Twitch 設定"
   },
   "rulesTitle": {
     "message": "検知ルール"

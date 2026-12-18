@@ -1,4 +1,4 @@
-# Twitch Spam Hider
+# Chat Spam Hider for Twitch
 
 Twitchチャットの連投・スパムコメントを、**自分のブラウザ上だけで**非表示にするChrome拡張(Manifest V3)。
 AI・外部APIは使わず、すべてブラウザ内のJavaScriptで判定します。
@@ -32,7 +32,7 @@ Chromeで `chrome://extensions` → デベロッパーモードをON → 「パ�
 ## ストア登録
 掲載文・権限の説明・プライバシーポリシー案・スクリーンショットは `store/` にあります(手順は `store/listing.md`)。
 ```sh
-npm run package    # ストアにアップロードする twitch-spam-hider-v<version>.zip を作る
+npm run package    # ストアにアップロードする chat-spam-hider-for-twitch-v<version>.zip を作る
 ```
 
 ## 開発

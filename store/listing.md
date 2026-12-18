@@ -6,7 +6,7 @@
 
 | 項目 | 内容 |
 |---|---|
-| 名前 | Twitch Spam Hider (拡張機能内の `appName` から自動で入ります) |
+| 名前 | Chat Spam Hider for Twitch(45文字以内。拡張機能内の `appName` と同じ) |
 | カテゴリ | ソーシャルとコミュニケーション (Social & Communication) |
 | 言語 | 日本語 / English(既定言語は English、日本語を追加) |
 | 対応サイト | `https://www.twitch.tv/*`(通常の配信ページとポップアウトチャット) |
@@ -120,7 +120,7 @@ NOTES
 
 **日本語**
 ```
-Twitch Spam Hider プライバシーポリシー
+Chat Spam Hider for Twitch プライバシーポリシー
 
 1. 収集する情報
 当拡張機能は、ユーザーの個人情報、閲覧履歴、チャットの内容を収集・保存・送信しません。
@@ -141,7 +141,7 @@ Twitch Spam Hider プライバシーポリシー
 
 **English**
 ```
-Twitch Spam Hider Privacy Policy
+Chat Spam Hider for Twitch Privacy Policy
 
 1. Information we collect
 This extension does not collect, store, or transmit any personal information, browsing history, or chat content.
@@ -179,11 +179,11 @@ Effective date: (enter the publication date)
 ## 登録の手順
 
 1. [Chromeウェブストア デベロッパーダッシュボード](https://chrome.google.com/webstore/devconsole) でデベロッパー登録(初回のみ、登録料 5 USD)。
-2. `npm run package` で作った `twitch-spam-hider-v<バージョン>.zip` をアップロード。
+2. `npm run package` で作った `chat-spam-hider-for-twitch-v<バージョン>.zip` をアップロード。
 3. 上の内容を「ストアの掲載情報」「プライバシー」の各タブに入力し、画像を登録。
 4. 審査に提出。審査には数日かかることがあります。公開後の更新は、バージョン番号を上げた zip を同じ手順でアップロードします。
 
 ## 提出前に確認してほしいこと
 
-- **名前に「Twitch」を含めること**: 他社の商標を名前に使うと、ストアの審査で指摘されたり、あとから修正を求められたりする可能性があります。詳細な説明に非公式であることを明記していますが、不安な場合は、名前を「Chat Spam Hider for Twitch」のように「for Twitch」形式にする案があります。
+- **名前**: 「Chat Spam Hider for Twitch」を使います。Twitchの名前は「〜 for Twitch」の形で、対象サービスを示す目的にとどめています。説明文にも、非公式でTwitch社とは無関係であることを明記しています。
 - **サポート用の連絡先**: ダッシュボードの「サポートサイト」と、プライバシーポリシー中の連絡先の欄は、ご自身のものを入力してください。

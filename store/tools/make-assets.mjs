@@ -20,6 +20,7 @@ const DIST = realpathSync(join(ROOT, 'dist'));
 const contentJs = readFileSync(join(DIST, 'content.js'), 'utf8');
 const contentCss = readFileSync(join(DIST, 'content.css'), 'utf8');
 const msgs = (lang) => JSON.parse(readFileSync(join(ROOT, '_locales', lang, 'messages.json'), 'utf8'));
+const APP = msgs('en').appName.message; // 拡張機能の名前(翻訳ファイルが唯一の出どころ)
 const iconB64 = readFileSync(join(ROOT, 'icons/icon128.png')).toString('base64');
 
 const PURPLE = '#7c3aed';
@@ -150,7 +151,7 @@ const TEXT = {
   ja: {
     h1: 'チャットのスパム・連投を<span class="accent">自動で非表示</span>',
     sub: 'あなたの画面だけで隠すので、配信者や他の視聴者には影響しません。',
-    off: 'そのままのチャット', on: 'Twitch Spam Hider を使うと',
+    off: 'そのままのチャット', on: `${APP} を使うと`,
     hiddenBadge: (n) => `${n}件を非表示`,
     rulesH: '9種類のスパムを検知', rulesSub: '繰り返し・連投・スタンプの大量投稿まで、ルールごとにON/OFFと数値を調整できます。',
     hide: '非表示',
@@ -173,7 +174,7 @@ const TEXT = {
   en: {
     h1: 'Automatically hide chat <span class="accent">spam and repeats</span>',
     sub: 'Hidden on your screen only. The streamer and other viewers are unaffected.',
-    off: 'Chat as it is', on: 'With Twitch Spam Hider',
+    off: 'Chat as it is', on: `With ${APP}`,
     hiddenBadge: (n) => `${n} hidden`,
     rulesH: 'Catches 9 kinds of spam', rulesSub: 'From repeated text to emote floods and repeat posters. Switch each rule on or off and tune its numbers.',
     hide: 'Hidden',
@@ -206,7 +207,7 @@ const heroHtml = (L, offBuf, onBuf, hidden) => `<style>${BASE_CSS}
 .panel img.shot{width:100%;display:block;border-radius:10px;box-shadow:0 6px 24px rgba(31,27,41,.18)}
 .arrow{align-self:center;font-size:44px;color:${PURPLE};margin-top:40px}
 </style><div class="wrap">
-<div class="brand"><img src="data:image/png;base64,${iconB64}">Twitch Spam Hider</div>
+<div class="brand"><img src="data:image/png;base64,${iconB64}">${APP}</div>
 <h1>${L.h1}</h1><p class="sub">${L.sub}</p>
 <div class="panels">
  <div class="panel"><div class="label">${L.off}</div><img class="shot" src="${img(offBuf)}"></div>
@@ -225,7 +226,7 @@ const rulesHtml = (L, m) => `<style>${BASE_CSS}
 .ex>div{width:100%}
 h1{font-size:40px}.sub{font-size:20px}
 </style><div class="wrap">
-<div class="brand"><img src="data:image/png;base64,${iconB64}">Twitch Spam Hider</div>
+<div class="brand"><img src="data:image/png;base64,${iconB64}">${APP}</div>
 <h1>${L.rulesH}</h1><p class="sub">${L.rulesSub}</p>
 <div class="grid">${RULE_ORDER.map((k) => `<div class="card"><div class="top"><div class="t">${m[`rule_${k}_title`].message}</div><span class="tag">${L.hide}</span></div><div class="ex"><div>${exHtml(L.ex[k])}</div></div></div>`).join('')}</div></div>`;
 
@@ -239,7 +240,7 @@ li{font-size:25px;line-height:1.45;padding-left:46px;position:relative}
 li:before{content:"✓";position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:${PURPLE};color:#fff;font-size:20px;display:flex;align-items:center;justify-content:center}
 </style><div class="wrap" style="padding:40px 72px"><div class="cols">
 <div class="pop"><img src="${img(popBuf)}"></div>
-<div><div class="brand"><img src="data:image/png;base64,${iconB64}">Twitch Spam Hider</div><h1>${L.settingsH}</h1><ul>${L.settingsB.map((b) => `<li>${b}</li>`).join('')}</ul></div>
+<div><div class="brand"><img src="data:image/png;base64,${iconB64}">${APP}</div><h1>${L.settingsH}</h1><ul>${L.settingsB.map((b) => `<li>${b}</li>`).join('')}</ul></div>
 </div></div>`;
 
 const privHtml = (L) => `<style>${BASE_CSS}
@@ -249,7 +250,7 @@ const privHtml = (L) => `<style>${BASE_CSS}
 .card span{font-size:21px;line-height:1.55;color:#3b3550}
 h1{font-size:46px}
 </style><div class="wrap">
-<div class="brand"><img src="data:image/png;base64,${iconB64}">Twitch Spam Hider</div>
+<div class="brand"><img src="data:image/png;base64,${iconB64}">${APP}</div>
 <h1>${L.privH}</h1>
 <div class="grid">${L.priv.map(([a, b]) => `<div class="card"><b>${a}</b><span>${b}</span></div>`).join('')}</div></div>`;
 
@@ -259,7 +260,7 @@ const tileHtml = (L, w, h, chatBuf) => `<style>*{box-sizing:border-box}body{marg
 .n{font-size:${w > 600 ? 54 : 30}px;font-weight:800;letter-spacing:-.01em}
 .tg{font-size:${w > 600 ? 30 : 17}px;line-height:1.45;opacity:.95;white-space:pre-line}
 .chat{position:absolute;right:70px;top:50%;transform:translateY(-50%) rotate(2deg);width:420px;border-radius:12px;box-shadow:0 10px 40px rgba(0,0,0,.4)}</style>
-<div class="in"><img class="ic" src="data:image/png;base64,${iconB64}"><div class="n">Twitch Spam Hider</div><div class="tg">${L.tagline}</div></div>
+<div class="in"><img class="ic" src="data:image/png;base64,${iconB64}"><div class="n">${APP.replace(' for ', '<br>for ')}</div><div class="tg">${L.tagline}</div></div>
 ${chatBuf ? `<img class="chat" src="${img(chatBuf)}">` : ''}`;
 
 // ---------- 実行 ----------
