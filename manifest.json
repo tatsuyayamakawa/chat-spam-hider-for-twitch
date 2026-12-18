@@ -1,0 +1,17 @@
+{
+  "manifest_version": 3,
+  "name": "Twitch Spam Hider",
+  "version": "0.1.0",
+  "description": "Twitchチャットの連投・スパムコメントを自分のブラウザ上だけで非表示にします。",
+  "permissions": ["storage"],
+  "host_permissions": ["https://www.twitch.tv/*"],
+  "content_scripts": [
+    {
+      "matches": ["https://www.twitch.tv/*"],
+      "js": ["content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle",
+      "all_frames": true
+    }
+  ]
+}
