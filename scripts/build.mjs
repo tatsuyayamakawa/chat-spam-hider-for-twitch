@@ -7,6 +7,7 @@ cpSync('manifest.json', 'dist/manifest.json');
 cpSync('src/content/styles.css', 'dist/content.css');
 cpSync('src/options/options.html', 'dist/options.html');
 cpSync('src/options/options.css', 'dist/options.css');
+cpSync('icons', 'dist/icons', { recursive: true });
 
 const opts = {
   entryPoints: { content: 'src/content/main.ts', options: 'src/options/options.ts' },

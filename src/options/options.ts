@@ -123,6 +123,8 @@ function render(): void {
 }
 
 async function init(): Promise<void> {
+  // ツールバーアイコンのポップアップとして開かれたときは、コンパクト表示にする
+  if (new URLSearchParams(location.search).has('popup')) document.body.classList.add('popup');
   settings = await loadSettings();
   render();
   $<HTMLInputElement>('enabled').addEventListener('change', (e) => {
