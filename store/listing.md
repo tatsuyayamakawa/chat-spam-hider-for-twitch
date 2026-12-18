@@ -114,7 +114,7 @@ NOTES
   - 承認されたユースケース以外でユーザーデータを販売・転送しない
   - 拡張機能の単一用途と無関係な目的でユーザーデータを使用・転送しない
   - 信用度の判断や融資目的でユーザーデータを使用・転送しない
-- プライバシーポリシーのURL: ダッシュボードで求められた場合は、下の文面を公開したページのURLを入力します(GitHub Pagesなど)。
+- プライバシーポリシーのURL: `https://github.com/tatsuyayamakawa/chat-spam-hider-for-twitch/blob/main/PRIVACY.md` を入力します(下の文面と同じ内容です)。
 
 ### プライバシーポリシー(文面例)
 
@@ -134,9 +134,10 @@ Chat Spam Hider for Twitch プライバシーポリシー
 当拡張機能は、外部サーバーと通信せず、いかなる情報も第三者に提供しません。
 
 4. お問い合わせ
-(連絡先のメールアドレスまたはURLをここに記載)
+次のページから Issue を作成してください。
+https://github.com/tatsuyayamakawa/chat-spam-hider-for-twitch/issues
 
-制定日: (公開日を記載)
+制定日: 2026年12月19日
 ```
 
 **English**
@@ -155,9 +156,9 @@ This extension does not collect, store, or transmit any personal information, br
 This extension does not communicate with any external server and does not share any information with third parties.
 
 4. Contact
-(Enter your contact email or URL here)
+Please open an issue at https://github.com/tatsuyayamakawa/chat-spam-hider-for-twitch/issues
 
-Effective date: (enter the publication date)
+Effective date: December 19, 2026
 ```
 
 ## 画像素材
@@ -186,4 +187,5 @@ Effective date: (enter the publication date)
 ## 提出前に確認してほしいこと
 
 - **名前**: 「Chat Spam Hider for Twitch」を使います。Twitchの名前は「〜 for Twitch」の形で、対象サービスを示す目的にとどめています。説明文にも、非公式でTwitch社とは無関係であることを明記しています。
-- **サポート用の連絡先**: ダッシュボードの「サポートサイト」と、プライバシーポリシー中の連絡先の欄は、ご自身のものを入力してください。
+- **ホームページURL**: `https://github.com/tatsuyayamakawa/chat-spam-hider-for-twitch`
+- **サポートサイト**: `https://github.com/tatsuyayamakawa/chat-spam-hider-for-twitch/issues`
