@@ -11,7 +11,7 @@ const RULES: Rule[] = [
     fields: [{ key: 'phraseRepeat', label: '繰り返し回数', unit: '回以上' }] },
   { key: 'repeatWord', title: '同じ単語の繰り返し', desc: '空白で区切られた同じ単語が多いもの。間に別の単語が挟まっていても対象。',
     fields: [{ key: 'wordRepeat', label: '繰り返し回数', unit: '回以上' }] },
-  { key: 'repeatChar', title: '同じ文字・記号の連続', desc: '「ｗｗｗｗｗｗｗｗ」「！！！！！！！！」など、本文の大半が同じ文字のもの。',
+  { key: 'repeatChar', title: '同じ文字・記号の連続', desc: '「ｗｗｗｗｗｗｗｗ」「！！！！！！！！」など、本文の大半が同じ文字のもの。「きたああああ」のように声を伸ばす表現は、指定の2倍の長さから対象にします。',
     fields: [{ key: 'charRun', label: '連続する文字数', unit: '文字以上' }] },
   { key: 'emoteRepeat', title: '同じスタンプの繰り返し', desc: '同じスタンプ(エモート)が何度も入っているもの。',
     fields: [{ key: 'emoteRepeat', label: '同じスタンプの数', unit: '個以上' }] },
