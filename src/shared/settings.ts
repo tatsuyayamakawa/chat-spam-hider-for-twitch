@@ -2,6 +2,7 @@ export interface Detectors {
   repeatPhrase: boolean; // 同じ文章の繰り返し(A-1/A-4)
   repeatWord: boolean; // 同じ単語の繰り返し(A-2)
   repeatChar: boolean; // 同じ文字・記号の連続(A-3)
+  repeatDense: boolean; // 部分的な繰り返し(同じ語句を何度も並べた長文)
   emoteRepeat: boolean; // 同じスタンプの繰り返し(B-1)
   emoteVariety: boolean; // 異なるスタンプの大量投稿(B-2)
   emoteFlood: boolean; // スタンプの大量投稿(B-3)
@@ -13,6 +14,7 @@ export interface Thresholds {
   phraseRepeat: number; // 文章がN回以上繰り返されたら検知
   wordRepeat: number; // 同一単語がN回以上
   charRun: number; // 同一文字がN個以上連続
+  denseRatioPct: number; // 内容の重複がN%以上(部分的な繰り返し)
   emoteRepeat: number; // 同一スタンプがN回以上
   emoteVarietyKinds: number; // 異なるスタンプがN種類以上
   emoteMax: number; // コメント内のスタンプ総数がN個以上
@@ -30,11 +32,11 @@ export interface Settings {
 export const DEFAULT_SETTINGS: Settings = {
   enabled: true,
   detectors: {
-    repeatPhrase: true, repeatWord: true, repeatChar: true,
+    repeatPhrase: true, repeatWord: true, repeatChar: true, repeatDense: true,
     emoteRepeat: true, emoteVariety: true, emoteFlood: true, mixedRepeat: true, userBurst: true,
   },
   thresholds: {
-    phraseRepeat: 3, wordRepeat: 4, charRun: 8,
+    phraseRepeat: 3, wordRepeat: 4, charRun: 8, denseRatioPct: 50,
     emoteRepeat: 5, emoteVarietyKinds: 6, emoteMax: 10, mixedRepeat: 3,
     userBurstCount: 3, userBurstWindowSec: 30,
   },
@@ -45,6 +47,7 @@ export const THRESHOLD_RANGE: Record<keyof Thresholds, { min: number; max: numbe
   phraseRepeat: { min: 2, max: 10 },
   wordRepeat: { min: 2, max: 10 },
   charRun: { min: 3, max: 30 },
+  denseRatioPct: { min: 30, max: 90 },
   emoteRepeat: { min: 2, max: 20 },
   emoteVarietyKinds: { min: 2, max: 30 },
   emoteMax: { min: 2, max: 50 },

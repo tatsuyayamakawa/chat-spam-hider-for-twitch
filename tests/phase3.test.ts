@@ -17,7 +17,7 @@ const r = (...p: string[]) => detect(mk(...p), DEFAULT_SETTINGS);
 // 混在検知だけを単独で確認する(文章系の検知を切る)
 const onlyMixed = {
   ...DEFAULT_SETTINGS,
-  detectors: { ...DEFAULT_SETTINGS.detectors, repeatPhrase: false, repeatWord: false, repeatChar: false },
+  detectors: { ...DEFAULT_SETTINGS.detectors, repeatPhrase: false, repeatWord: false, repeatChar: false, repeatDense: false },
 };
 const m = (...p: string[]) => detect(mk(...p), onlyMixed);
 const rep = (n: number, ...p: string[]) => Array.from({ length: n }, () => p).flat();

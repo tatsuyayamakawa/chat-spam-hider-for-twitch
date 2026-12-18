@@ -3,6 +3,7 @@ import type { Settings } from '../shared/settings';
 import { detectEmoteFlood, detectEmoteRepeat, detectEmoteVariety } from './emotes';
 import { detectMixedRepeat } from './mixedRepeat';
 import { detectRepeatChar } from './repeatChar';
+import { detectRepeatDense } from './repeatDense';
 import { detectRepeatPhrase } from './repeatPhrase';
 import { detectRepeatWord } from './repeatWord';
 import { contentSignature } from './tokenKeys';
@@ -10,7 +11,7 @@ import type { ParsedMessage } from './types';
 
 export type Reason =
   | 'emoteFlood' | 'emoteRepeat' | 'emoteVariety'
-  | 'repeatChar' | 'repeatWord' | 'repeatPhrase' | 'mixedRepeat'
+  | 'repeatChar' | 'repeatWord' | 'repeatPhrase' | 'repeatDense' | 'mixedRepeat'
   | 'userBurst';
 
 /**
@@ -43,6 +44,7 @@ export function detect(msg: ParsedMessage, s: Settings, history?: UserHistory): 
     if (d.repeatChar && detectRepeatChar(text, t.charRun)) return 'repeatChar';
     if (d.repeatWord && detectRepeatWord(text, t.wordRepeat)) return 'repeatWord';
     if (d.repeatPhrase && detectRepeatPhrase(text, t.phraseRepeat)) return 'repeatPhrase';
+    if (d.repeatDense && detectRepeatDense(text, t.denseRatioPct)) return 'repeatDense';
   }
 
   if (d.mixedRepeat && detectMixedRepeat(msg, t.mixedRepeat)) return 'mixedRepeat';
