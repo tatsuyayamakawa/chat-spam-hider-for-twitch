@@ -56,6 +56,39 @@ export const THRESHOLD_RANGE: Record<keyof Thresholds, { min: number; max: numbe
   userBurstWindowSec: { min: 5, max: 300 },
 };
 
+/**
+ * 感度プリセット(閾値のみ。個別のON/OFFは変えない)。標準は既定値。
+ * 設定画面は、現在の閾値がどれかと一致すればそれを、どれとも違えば「カスタム」と表示する。
+ */
+export type PresetId = 'loose' | 'standard' | 'strict';
+export const PRESETS: Record<PresetId, { label: string; thresholds: Thresholds }> = {
+  loose: {
+    label: 'ゆるめ(誤検知を減らす)',
+    thresholds: {
+      phraseRepeat: 4, wordRepeat: 5, charRun: 12, denseRatioPct: 60,
+      emoteRepeat: 7, emoteVarietyKinds: 8, emoteMax: 15, mixedRepeat: 4,
+      userBurstCount: 4, userBurstWindowSec: 20,
+    },
+  },
+  standard: { label: '標準', thresholds: DEFAULT_SETTINGS.thresholds },
+  strict: {
+    label: '強め(より多く隠す)',
+    thresholds: {
+      phraseRepeat: 2, wordRepeat: 3, charRun: 5, denseRatioPct: 40,
+      emoteRepeat: 3, emoteVarietyKinds: 4, emoteMax: 6, mixedRepeat: 2,
+      userBurstCount: 2, userBurstWindowSec: 60,
+    },
+  },
+};
+
+export function matchPreset(t: Thresholds): PresetId | null {
+  for (const id of Object.keys(PRESETS) as PresetId[]) {
+    const p = PRESETS[id].thresholds;
+    if ((Object.keys(p) as (keyof Thresholds)[]).every((k) => p[k] === t[k])) return id;
+  }
+  return null;
+}
+
 export const STORAGE_KEY = 'tshSettings';
 
 const isObj = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null;

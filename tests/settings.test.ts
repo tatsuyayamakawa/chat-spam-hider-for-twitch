@@ -50,3 +50,28 @@ describe('storage', () => {
     expect(await loadSettings()).toEqual(DEFAULT_SETTINGS);
   });
 });
+
+import { matchPreset, PRESETS, THRESHOLD_RANGE } from '../src/shared/settings';
+describe('感度プリセット', () => {
+  it('標準は既定値と一致し、どれとも違えばnull(カスタム)', () => {
+    expect(matchPreset(DEFAULT_SETTINGS.thresholds)).toBe('standard');
+    expect(matchPreset({ ...DEFAULT_SETTINGS.thresholds, charRun: 9 })).toBeNull();
+  });
+  it('全プリセットが入力範囲内で、互いに区別できる', () => {
+    for (const [id, p] of Object.entries(PRESETS)) {
+      for (const [k, v] of Object.entries(p.thresholds)) {
+        const r = THRESHOLD_RANGE[k as keyof typeof THRESHOLD_RANGE];
+        expect(v, `${id}.${k}`).toBeGreaterThanOrEqual(r.min);
+        expect(v, `${id}.${k}`).toBeLessThanOrEqual(r.max);
+      }
+      expect(matchPreset(p.thresholds)).toBe(id);
+    }
+  });
+  it('強め ≦ 標準 ≦ ゆるめ(回数系は小さいほど厳しい)', () => {
+    const { loose, standard, strict } = PRESETS;
+    for (const k of ['phraseRepeat', 'wordRepeat', 'charRun', 'emoteRepeat', 'emoteMax', 'mixedRepeat', 'userBurstCount'] as const) {
+      expect(strict.thresholds[k]).toBeLessThanOrEqual(standard.thresholds[k]);
+      expect(standard.thresholds[k]).toBeLessThanOrEqual(loose.thresholds[k]);
+    }
+  });
+});

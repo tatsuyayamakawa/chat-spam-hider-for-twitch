@@ -1,5 +1,5 @@
 import {
-  loadSettings, resetSettings, saveSettings, THRESHOLD_RANGE,
+  loadSettings, matchPreset, PRESETS, resetSettings, saveSettings, THRESHOLD_RANGE, type PresetId,
   type Detectors, type Settings, type Thresholds,
 } from '../shared/settings';
 
@@ -46,7 +46,17 @@ async function persist(): Promise<void> {
   flash('保存しました');
 }
 
+function renderPreset(): void {
+  const sel = $<HTMLSelectElement>('preset');
+  sel.replaceChildren();
+  for (const id of Object.keys(PRESETS) as PresetId[]) sel.append(new Option(PRESETS[id].label, id));
+  const cur = matchPreset(settings.thresholds);
+  if (cur === null) sel.append(new Option('カスタム(個別に調整済み)', 'custom'));
+  sel.value = cur ?? 'custom';
+}
+
 function render(): void {
+  renderPreset();
   $<HTMLInputElement>('enabled').checked = settings.enabled;
   document.body.classList.toggle('is-off', !settings.enabled);
 
@@ -96,6 +106,7 @@ function render(): void {
         const v = Number.isFinite(n) ? Math.min(max, Math.max(min, n)) : settings.thresholds[f.key];
         input.value = String(v); // 範囲外・空欄は補正して表示を揃える
         settings.thresholds[f.key] = v;
+        renderPreset();
         void persist();
       });
       const unit = document.createElement('span');
@@ -117,6 +128,13 @@ async function init(): Promise<void> {
   $<HTMLInputElement>('enabled').addEventListener('change', (e) => {
     settings.enabled = (e.target as HTMLInputElement).checked;
     document.body.classList.toggle('is-off', !settings.enabled);
+    void persist();
+  });
+  $<HTMLSelectElement>('preset').addEventListener('change', (e) => {
+    const id = (e.target as HTMLSelectElement).value;
+    if (id === 'custom') return;
+    settings.thresholds = { ...PRESETS[id as PresetId].thresholds };
+    render();
     void persist();
   });
   $('reset').addEventListener('click', async () => {

@@ -31,3 +31,8 @@ footer { display: flex; align-items: center; gap: 16px; margin-top: 8px; }
 button.danger { padding: 8px 14px; border: 1px solid var(--danger); border-radius: 8px; background: transparent; color: var(--danger); font: inherit; cursor: pointer; }
 button.danger:hover { background: color-mix(in srgb, var(--danger) 12%, transparent); }
 #status { color: var(--accent); font-size: 14px; }
+
+.preset-row { display: flex; align-items: center; gap: 12px; }
+.preset-row select { padding: 6px 10px; border: 1px solid var(--line); border-radius: 6px; background: var(--bg); color: var(--fg); font: inherit; }
+#preset-card .desc { margin: 6px 0 0; }
+body.is-off #preset-card { opacity: .5; }
