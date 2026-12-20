@@ -12,25 +12,25 @@
     "message": "Chat Spam Hider for Twitch 設定"
   },
   "rulesTitle": {
-    "message": "検知ルール"
+    "message": "検知ルールを細かく設定"
   },
   "presetLabel": {
     "message": "検知の強さ"
   },
   "presetDesc": {
-    "message": "選ぶと、下の各ルールの数値がまとめて切り替わります。ルールのON/OFFは変わりません。数値は個別にも調整できます。"
+    "message": "選ぶと各ルールの数値がまとめて切り替わります。ルールのON/OFFは変わりません。"
   },
   "presetLoose": {
-    "message": "ゆるめ(誤検知を減らす)"
+    "message": "ゆるめ"
   },
   "presetStandard": {
     "message": "標準"
   },
   "presetStrict": {
-    "message": "強め(より多く隠す)"
+    "message": "強め"
   },
   "presetCustom": {
-    "message": "カスタム(個別に調整済み)"
+    "message": "現在はカスタム(個別に調整済み)です。"
   },
   "resetButton": {
     "message": "設定を初期化"
@@ -183,7 +183,7 @@
     "message": "まだありません。"
   },
   "blockedUnavailable": {
-    "message": "Twitchのチャットを開いたタブで表示できます。開いているのに表示されない場合は、ページを再読み込みしてください。"
+    "message": "Twitchのチャットを開いたタブで表示できます。開いているのに表示されない場合は、上の「再読み込み」ボタンを押してください。"
   },
   "userTitle": {
     "message": "非表示にするユーザー"
@@ -247,5 +247,23 @@
   },
   "twitchUnblockGuide": {
     "message": "ブロックの解除はTwitchで行ってください。\n「設定」→「セキュリティとプライバシー」\n\n解除済みで、もう一度ブロックする場合は\n「OK」を押してください。"
+  },
+  "presetLooseSub": {
+    "message": "誤検知を減らす"
+  },
+  "presetStandardSub": {
+    "message": "おすすめ"
+  },
+  "presetStrictSub": {
+    "message": "より多く隠す"
+  },
+  "reloadHint": {
+    "message": "うまく非表示にならないときは、ページを再読み込みしてください。"
+  },
+  "reloadButton": {
+    "message": "↻ 再読み込み"
+  },
+  "reloadDone": {
+    "message": "再読み込み中…"
   }
 }

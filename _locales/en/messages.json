@@ -12,25 +12,25 @@
     "message": "Chat Spam Hider for Twitch Settings"
   },
   "rulesTitle": {
-    "message": "Detection rules"
+    "message": "Fine-tune detection rules"
   },
   "presetLabel": {
     "message": "Sensitivity"
   },
   "presetDesc": {
-    "message": "Choosing one switches all the numbers below at once. Rule on/off switches are not changed. You can still fine-tune each number."
+    "message": "Changes the numbers of all rules at once. Which rules are on stays the same."
   },
   "presetLoose": {
-    "message": "Loose (fewer false positives)"
+    "message": "Loose"
   },
   "presetStandard": {
     "message": "Standard"
   },
   "presetStrict": {
-    "message": "Strict (hides more)"
+    "message": "Strict"
   },
   "presetCustom": {
-    "message": "Custom (adjusted individually)"
+    "message": "Currently custom (adjusted individually)."
   },
   "resetButton": {
     "message": "Reset settings"
@@ -183,7 +183,7 @@
     "message": "Nothing yet."
   },
   "blockedUnavailable": {
-    "message": "Open this on a tab with Twitch chat. If chat is already open, reload the page."
+    "message": "Open this on a tab with Twitch chat. If chat is already open, press Reload above."
   },
   "userTitle": {
     "message": "Blocked users"
@@ -247,5 +247,23 @@
   },
   "twitchUnblockGuide": {
     "message": "Please unblock on Twitch:\nSettings → Security and Privacy\n\nIf you already unblocked and want\nto block again, press OK."
+  },
+  "presetLooseSub": {
+    "message": "Fewer false hits"
+  },
+  "presetStandardSub": {
+    "message": "Recommended"
+  },
+  "presetStrictSub": {
+    "message": "Hide more"
+  },
+  "reloadHint": {
+    "message": "If comments are not being hidden, reload the page."
+  },
+  "reloadButton": {
+    "message": "↻ Reload"
+  },
+  "reloadDone": {
+    "message": "Reloading…"
   }
 }

@@ -33,17 +33,37 @@ const PRESET_LABEL: Record<PresetId, string> = {
   loose: 'presetLoose', standard: 'presetStandard', strict: 'presetStrict',
 };
 
+/** 選択肢は一度だけ作る(作り直すとキーボード操作中のフォーカスが外れる)。 */
 function renderPreset(): void {
-  const sel = $<HTMLSelectElement>('preset');
-  sel.replaceChildren();
-  for (const id of Object.keys(PRESETS) as PresetId[]) sel.append(new Option(t(PRESET_LABEL[id]), id));
+  const box = $('preset');
+  if (!box.firstChild) {
+    for (const id of Object.keys(PRESETS) as PresetId[]) {
+      const label = document.createElement('label');
+      const input = document.createElement('input');
+      input.type = 'radio';
+      input.name = 'preset';
+      input.value = id;
+      const name = document.createElement('b');
+      name.textContent = t(PRESET_LABEL[id]);
+      const sub = document.createElement('small');
+      sub.textContent = t(`${PRESET_LABEL[id]}Sub`);
+      label.append(input, name, sub);
+      box.append(label);
+    }
+  }
   const cur = matchPreset(settings.thresholds);
-  if (cur === null) sel.append(new Option(t('presetCustom'), 'custom'));
-  sel.value = cur ?? 'custom';
+  box.querySelectorAll('input').forEach((input) => { input.checked = input.value === cur; });
+  $('preset-custom').hidden = cur !== null;
+}
+
+function renderRulesCount(): void {
+  const on = RULES.filter((r) => settings.detectors[r.key]).length;
+  $('rules-count').textContent = `ON ${on} / ${RULES.length}`;
 }
 
 function render(): void {
   renderPreset();
+  renderRulesCount();
 
   const list = $('rule-list');
   list.replaceChildren();
@@ -60,6 +80,7 @@ function render(): void {
     cb.addEventListener('change', () => {
       settings.detectors[rule.key] = cb.checked;
       row.classList.toggle('off', !cb.checked);
+      renderRulesCount();
       void persist();
     });
     const title = document.createElement('span');
@@ -262,6 +283,20 @@ async function refreshBlocked(): Promise<void> {
   renderBlocked();
 }
 
+/** 開いているタブを再読み込みする(拡張機能の更新直後などに、非表示が効くようにする)。 */
+async function reloadTab(): Promise<void> {
+  const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+  if (tab?.id === undefined) return;
+  const button = $<HTMLButtonElement>('reload');
+  button.disabled = true;
+  button.textContent = t('reloadDone');
+  await chrome.tabs.reload(tab.id);
+  setTimeout(() => {
+    button.disabled = false;
+    button.textContent = t('reloadButton');
+  }, 2000);
+}
+
 async function init(): Promise<void> {
   document.documentElement.lang = chrome.i18n.getUILanguage();
   document.querySelectorAll<HTMLElement>('[data-i18n]').forEach((el) => {
@@ -284,13 +319,13 @@ async function init(): Promise<void> {
   }
   void refreshBlocked();
   setInterval(() => void refreshBlocked(), 2000);
-  $<HTMLSelectElement>('preset').addEventListener('change', (e) => {
-    const id = (e.target as HTMLSelectElement).value;
-    if (id === 'custom') return;
-    settings.thresholds = { ...PRESETS[id as PresetId].thresholds };
+  $('preset').addEventListener('change', (e) => {
+    const id = (e.target as HTMLInputElement).value as PresetId;
+    settings.thresholds = { ...PRESETS[id].thresholds };
     render();
     void persist();
   });
+  $('reload').addEventListener('click', () => void reloadTab());
   $('reset').addEventListener('click', async () => {
     if (!confirm(t('resetConfirm'))) return;
     settings = await resetSettings();

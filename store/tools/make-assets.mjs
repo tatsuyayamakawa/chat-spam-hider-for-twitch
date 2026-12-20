@@ -305,12 +305,13 @@ async function popupShot(lang, demo) {
     }, demo);
   }
   await pg.goto(`chrome-extension://${extId(ext)}/popup.html`);
-  await pg.waitForSelector('.rule');
+  await pg.waitForSelector('.rule', { state: 'attached' });
   if (demo) {
     await pg.click('#blocked summary');
     await pg.waitForSelector('#blocked-list li');
   } else {
     // 感度と検知ルールが写る位置まで送る
+    await pg.click('#rules summary');
     await pg.evaluate(() => window.scrollTo(0, document.getElementById('preset-card').offsetTop - 10));
   }
   await pg.bringToFront();

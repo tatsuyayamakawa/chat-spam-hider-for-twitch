@@ -8,8 +8,13 @@
 </head>
 <body>
   <main>
+    <header>
+      <p data-i18n="reloadHint"></p>
+      <button type="button" id="reload" class="outline" data-i18n="reloadButton"></button>
+    </header>
+
     <details class="card" id="blocked">
-      <summary class="title" data-i18n="blockedTitle"></summary>
+      <summary><h2 data-i18n="blockedTitle"></h2></summary>
       <p class="note" data-i18n="blockedDesc"></p>
       <p class="note" id="blocked-message"></p>
       <ul id="blocked-list" class="list"></ul>
@@ -40,17 +45,15 @@
       </div>
     </section>
 
-    <section class="card" id="preset-card">
-      <label class="preset-row">
-        <span class="title" data-i18n="presetLabel"></span>
-        <select id="preset"></select>
-      </label>
-      <p class="desc" data-i18n="presetDesc"></p>
-    </section>
-
-    <section class="card" id="rules" aria-labelledby="rules-title">
-      <h2 id="rules-title" data-i18n="rulesTitle"></h2>
-      <div id="rule-list"></div>
+    <section class="card" id="preset-card" aria-labelledby="preset-title">
+      <h2 id="preset-title" data-i18n="presetLabel"></h2>
+      <p class="note" data-i18n="presetDesc"></p>
+      <div id="preset" class="segmented" role="radiogroup" aria-labelledby="preset-title"></div>
+      <p class="note" id="preset-custom" data-i18n="presetCustom" hidden></p>
+      <details id="rules">
+        <summary><span data-i18n="rulesTitle"></span><span id="rules-count"></span></summary>
+        <div id="rule-list"></div>
+      </details>
     </section>
 
     <footer>
