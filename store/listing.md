@@ -45,7 +45,8 @@ Twitchのチャット欄に流れるスパムや連投コメントを自動で�
 ・感度を「ゆるめ / 標準 / 強め」からワンタッチで選べます。ルールごとのON/OFFや、繰り返し回数・時間などの細かい調整もできます。
 ・非表示にしたコメントは、ツールバーのポップアップで確認できます。一覧から、そのユーザーやコメントをワンタッチで非表示に登録することもできます。
 ・設定は自動で保存され、開いているチャットにすぐ反映されます。
-・すべてブラウザ内で完結します。コメントや設定を外部のサーバーに送信しません。
+・判定はすべてブラウザ内で行います。コメントや設定を外部に送信しません。
+・希望すれば、指定したユーザーを自分のTwitchアカウントでもブロックできます(この操作のときだけTwitchと通信します)。
 ・軽量です。コメントが大量に流れる配信でも快適に動作するよう、新しく届いたコメントだけを判定します。
 ・日本語と英語に対応(Chromeの表示言語に合わせて切り替わります)。
 
@@ -84,7 +85,8 @@ FEATURES
 - Pick a sensitivity (Loose / Standard / Strict) in one click, or turn each rule on or off and fine-tune repeat counts and time windows.
 - Review what was hidden in the toolbar popup, and block a user or a comment right from the list.
 - Settings save automatically and apply to the open chat right away.
-- Everything runs inside your browser. No comments or settings are sent to any server.
+- All detection runs inside your browser. No comments or settings are sent to any server.
+- Optionally, block a chosen user on your Twitch account too (Twitch is contacted only for this action).
 - Lightweight: only newly arriving comments are checked, so it stays smooth in very busy chats.
 - Available in Japanese and English (follows your Chrome display language).
 
@@ -110,68 +112,20 @@ NOTES
 | 権限 | 理由(英語で入力) |
 |---|---|
 | `storage` | Saves the user's detection settings (which rules are on, sensitivity, numeric thresholds, blocked words and blocked usernames) locally in the browser (`chrome.storage.local`) so they persist across page reloads. |
+| `identity` | Opens Twitch's authorization page when the user chooses "Also block on Twitch", so the extension can add that user to the user's own Twitch block list. |
 | ホスト権限 `https://www.twitch.tv/*` | The content script runs only on twitch.tv to read newly arriving chat comments and hide the ones detected as spam by adding a CSS class on the user's own screen. It is not used on any other site. |
 | リモートコード | 使用しません(`Remote code`: No)。すべてのコードは拡張機能に同梱されています。 |
 
 ## データ使用に関する開示(Privacy practices)
 
-- 収集するユーザーデータ: **なし**(すべての項目で「収集しない」)。
-  - コメントの内容や投稿者名は、画面上での判定のためにメモリ上でのみ扱い、保存も送信もしません。連投判定用の履歴もメモリ上だけで、数十秒〜で破棄されます。非表示にしたコメントの一覧(直近100件)もメモリ上だけで、ページの再読み込みや配信の切り替えで破棄されます。
-  - 保存するのは検知設定・NGワード・非表示ユーザー名のみで、ブラウザ内(`chrome.storage.local`)に置きます。
-- 次の3つの認証には、すべてチェックを入れられます(ユーザーデータを収集しないため)。
+- 収集するユーザーデータ: **認証情報**にチェックを入れます(「Twitchでもブロック」で使うTwitchのアクセストークン。ブラウザ内にだけ保存し、Twitch以外には送りません)。他の項目はチェックしません。
+  - コメントの内容や投稿者名は、画面上での判定と非表示コメントの一覧(直近100件)のためにメモリ上でのみ扱います。
+  - 保存するのは検知設定・NGワード・非表示ユーザー名と、Twitch連携の情報で、ブラウザ内(`chrome.storage.local`)に置きます。
+- 次の3つの認証には、すべてチェックを入れられます。
   - 承認されたユースケース以外でユーザーデータを販売・転送しない
   - 拡張機能の単一用途と無関係な目的でユーザーデータを使用・転送しない
   - 信用度の判断や融資目的でユーザーデータを使用・転送しない
-- プライバシーポリシーのURL: `https://github.com/tatsuyayamakawa/chat-spam-hider-for-twitch/blob/main/PRIVACY.md` を入力します(下の文面と同じ内容です)。
-
-### プライバシーポリシー(文面例)
-
-**日本語**
-```
-Chat Spam Hider for Twitch プライバシーポリシー
-
-1. 収集する情報
-当拡張機能は、ユーザーの個人情報、閲覧履歴、チャットの内容を収集・保存・送信しません。
-
-2. 端末内で扱う情報
-・Twitchのチャットに表示されたコメントは、スパム判定のためにブラウザ内で一時的に処理されます。この情報は保存されず、外部に送信されません。
-・同一ユーザーの連投を判定するため、直近のコメントの履歴をメモリ上にのみ保持し、一定時間が経つと破棄します。
-・非表示にしたコメント(投稿者名と本文)は、一覧で確認できるよう、直近100件をメモリ上にのみ保持します。ページの再読み込みや配信の切り替えで破棄します。
-・ユーザーが設定した検知ルール・数値・NGワード・非表示ユーザー名は、お使いのブラウザ内(chrome.storage.local)にのみ保存されます。
-
-3. 第三者への提供
-当拡張機能は、外部サーバーと通信せず、いかなる情報も第三者に提供しません。
-
-4. お問い合わせ
-次のページから Issue を作成してください。
-https://github.com/tatsuyayamakawa/chat-spam-hider-for-twitch/issues
-
-制定日: 2026年12月19日
-最終改定日: 2026年12月20日
-```
-
-**English**
-```
-Chat Spam Hider for Twitch Privacy Policy
-
-1. Information we collect
-This extension does not collect, store, or transmit any personal information, browsing history, or chat content.
-
-2. Information handled on your device
-- Comments shown in Twitch chat are processed temporarily inside your browser to detect spam. This data is not stored and is never sent anywhere.
-- To detect the same user posting repeatedly, a short history of recent comments is kept in memory only and discarded after a short time.
-- Hidden comments (user name and text) are kept in memory only, up to the latest 100, so you can review them. They are discarded when you reload the page or switch streams.
-- The detection rules, numbers, blocked words and blocked usernames you choose are saved only in your browser (chrome.storage.local).
-
-3. Sharing with third parties
-This extension does not communicate with any external server and does not share any information with third parties.
-
-4. Contact
-Please open an issue at https://github.com/tatsuyayamakawa/chat-spam-hider-for-twitch/issues
-
-Effective date: December 19, 2026
-Last updated: December 20, 2026
-```
+- プライバシーポリシーのURL: `https://github.com/tatsuyayamakawa/chat-spam-hider-for-twitch/blob/main/PRIVACY.md` を入力します(文面はリポジトリの `PRIVACY.md`)。
 
 ## 画像素材
 

@@ -36,7 +36,7 @@
     "message": "設定を初期化"
   },
   "resetConfirm": {
-    "message": "すべての設定(NGワード、非表示ユーザーを含む)を初期状態に戻します。よろしいですか?"
+    "message": "すべての設定を初期状態に戻しますか?\n\nNGワードと非表示ユーザーも消えます。"
   },
   "saved": {
     "message": "保存しました"
@@ -217,5 +217,35 @@
   },
   "wordQuickAddDone": {
     "message": "コメント登録済み"
+  },
+  "twitchBlock": {
+    "message": "Twitchでもブロック"
+  },
+  "twitchBlocked": {
+    "message": "Twitchブロック済み"
+  },
+  "twitchDisconnect": {
+    "message": "連携を解除"
+  },
+  "twitchResult_ok": {
+    "message": "Twitchでブロックしました"
+  },
+  "twitchResult_cancelled": {
+    "message": "Twitchの許可が完了しなかったため、ブロックしていません"
+  },
+  "twitchResult_notFound": {
+    "message": "Twitchにそのユーザー名が見つかりません"
+  },
+  "twitchResult_failed": {
+    "message": "Twitchでのブロックに失敗しました。時間をおいて試してください"
+  },
+  "twitchLinked": {
+    "message": "Twitchアカウントと連携中"
+  },
+  "twitchDisconnectConfirm": {
+    "message": "Twitchとの連携を解除しますか?\n\n「ブロック済み」の表示は消えますが、\nTwitch上のブロックは解除されません。"
+  },
+  "twitchUnblockGuide": {
+    "message": "ブロックの解除はTwitchで行ってください。\n「設定」→「セキュリティとプライバシー」\n\n解除済みで、もう一度ブロックする場合は\n「OK」を押してください。"
   }
 }

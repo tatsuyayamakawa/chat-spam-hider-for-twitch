@@ -161,7 +161,7 @@ const TEXT = {
     settingsB: ['「ゆるめ / 標準 / 強め」をワンタッチで切り替え', 'ルールごとにON/OFFと回数・時間を設定', '変更は自動で保存され、開いているチャットにすぐ反映'],
     privH: 'あなたのブラウザの中だけで動作',
     priv: [
-      ['外部への送信なし', '判定はすべてブラウザ内で完結。コメントや設定を外部サーバーに送りません。'],
+      ['コメントは送信しない', '判定はすべてブラウザ内で完結。コメントや設定を外部サーバーに送りません。'],
       ['隠すだけ、消さない', '自分の画面で非表示にするだけ。Twitchのチャット自体は変更しません。'],
       ['軽量・高速', '1コメントの判定は数マイクロ秒。コメントが大量に流れる配信でも快適です。'],
       ['日本語 / English', 'Chromeの表示言語に合わせて、日本語と英語で表示します。'],
@@ -189,7 +189,7 @@ const TEXT = {
     settingsB: ['Switch Loose / Standard / Strict in one click', 'Turn each rule on or off and set counts and time', 'Changes save automatically and apply to the open chat right away'],
     privH: 'Runs entirely inside your browser',
     priv: [
-      ['Nothing leaves your browser', 'All detection happens locally. No comments or settings are sent to any server.'],
+      ['Comments stay local', 'All detection happens locally. No comments or settings are sent to any server.'],
       ['Hides, never deletes', 'Comments are only hidden on your screen. The Twitch chat itself is not changed.'],
       ['Light and fast', 'Checking one comment takes a few microseconds, even in very busy chats.'],
       ['日本語 / English', 'Follows your Chrome display language, in Japanese or English.'],

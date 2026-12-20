@@ -4,6 +4,9 @@ import {
   cleanNgWords, cleanUsers, loadSettings, matchPreset, PRESETS, resetSettings, saveSettings, THRESHOLD_RANGE,
   type PresetId, type Settings,
 } from '../shared/settings';
+import {
+  BLOCK_MESSAGE, DISCONNECT_MESSAGE, FORGET_MESSAGE, isLoginName, toState, TWITCH_KEY, type TwitchState,
+} from '../shared/twitch';
 import { RULES } from './rules';
 
 /** 表示言語はChromeの表示言語に従う(_locales/ja, _locales/en。該当なしは en)。 */
@@ -11,6 +14,7 @@ const t = (key: string): string => chrome.i18n.getMessage(key) || key;
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 let settings: Settings;
+let twitch: TwitchState = { blocked: [] };
 let statusTimer: number | undefined;
 
 function flash(msg: string): void {
@@ -158,6 +162,47 @@ function renderBlocked(): void {
   }
 }
 
+/** 自分のTwitchアカウントでもブロックするボタン。 */
+function twitchButton(user: string): HTMLButtonElement {
+  const button = document.createElement('button');
+  button.type = 'button';
+  const done = twitch.blocked.includes(user);
+  button.className = done ? 'twitch-state done' : 'twitch-state';
+  button.textContent = t(done ? 'twitchBlocked' : 'twitchBlock');
+  button.addEventListener('click', async () => {
+    // 解除はTwitch側でしかできないので案内し、解除済みならここから再ブロックできるようにする
+    if (done && !confirm(t('twitchUnblockGuide'))) return;
+    button.disabled = true;
+    try {
+      await chrome.runtime.sendMessage({ type: BLOCK_MESSAGE, user });
+    } finally {
+      renderLists(); // 結果が前回と同じだと保存の変更通知が来ないので、必ず描き直す
+    }
+  });
+  return button;
+}
+
+function renderTwitch(): void {
+  const { last, token } = twitch;
+  $('twitch-message').textContent =
+    last ? `${last.user}: ${t(`twitchResult_${last.result}`)}` : '';
+  $('twitch-link').hidden = !token;
+}
+
+async function initTwitch(): Promise<void> {
+  twitch = toState((await chrome.storage.local.get(TWITCH_KEY))[TWITCH_KEY]);
+  chrome.storage.onChanged.addListener((changes, area) => {
+    if (area !== 'local' || !(TWITCH_KEY in changes)) return;
+    twitch = toState(changes[TWITCH_KEY].newValue);
+    renderTwitch();
+    renderLists();
+  });
+  $('twitch-disconnect').addEventListener('click', () => {
+    if (confirm(t('twitchDisconnectConfirm'))) void chrome.runtime.sendMessage({ type: DISCONNECT_MESSAGE });
+  });
+  renderTwitch();
+}
+
 /** 語句・ユーザーの登録欄。一覧の描画と追加・削除をまとめて扱う。 */
 const LISTS = [
   { prefix: 'ng', key: 'ngWords', clean: cleanNgWords },
@@ -179,10 +224,14 @@ function renderLists(): void {
       remove.setAttribute('aria-label', `${t('ngRemove')}: ${value}`);
       remove.addEventListener('click', () => {
         settings[key] = settings[key].filter((v) => v !== value);
+        // 「ブロック済み」の記録も消す(Twitchで解除した後、登録し直せば再びブロックできる)
+        if (key === 'blockedUsers') void chrome.runtime.sendMessage({ type: FORGET_MESSAGE, user: value.toLowerCase() });
         renderLists();
         void persist();
       });
-      li.append(label, remove);
+      li.append(label);
+      if (key === 'blockedUsers' && isLoginName(value)) li.append(twitchButton(value.toLowerCase()));
+      li.append(remove);
       list.append(li);
     }
   }
@@ -219,6 +268,7 @@ async function init(): Promise<void> {
     el.textContent = t(el.dataset.i18n!);
   });
   settings = await loadSettings();
+  await initTwitch();
   render();
   renderLists();
   for (const { prefix, key, clean } of LISTS) {

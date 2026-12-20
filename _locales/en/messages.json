@@ -36,7 +36,7 @@
     "message": "Reset settings"
   },
   "resetConfirm": {
-    "message": "Reset all settings (including blocked words and users) to their defaults?"
+    "message": "Reset all settings to their defaults?\n\nBlocked words and users are also removed."
   },
   "saved": {
     "message": "Saved"
@@ -217,5 +217,35 @@
   },
   "wordQuickAddDone": {
     "message": "Comment blocked"
+  },
+  "twitchBlock": {
+    "message": "Also block on Twitch"
+  },
+  "twitchBlocked": {
+    "message": "Blocked on Twitch"
+  },
+  "twitchDisconnect": {
+    "message": "Disconnect"
+  },
+  "twitchResult_ok": {
+    "message": "Blocked on Twitch"
+  },
+  "twitchResult_cancelled": {
+    "message": "Not blocked: Twitch authorization was not completed"
+  },
+  "twitchResult_notFound": {
+    "message": "No Twitch user with that username"
+  },
+  "twitchResult_failed": {
+    "message": "Could not block on Twitch. Try again later"
+  },
+  "twitchLinked": {
+    "message": "Connected to your Twitch account"
+  },
+  "twitchDisconnectConfirm": {
+    "message": "Disconnect from Twitch?\n\nThe \"Blocked on Twitch\" marks are cleared,\nbut your blocks on Twitch stay in place."
+  },
+  "twitchUnblockGuide": {
+    "message": "Please unblock on Twitch:\nSettings → Security and Privacy\n\nIf you already unblocked and want\nto block again, press OK."
   }
 }

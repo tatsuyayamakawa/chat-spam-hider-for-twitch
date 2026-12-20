@@ -25,7 +25,8 @@ export const STATIC_KEYS = [
   'presetLoose', 'presetStandard', 'presetStrict', 'presetCustom',
   'resetButton', 'resetConfirm', 'saved', 'resetDone',
   'ngTitle', 'ngDesc', 'ngAdd', 'ngRemove', 'rule_ngWord_title',
-  'userTitle', 'userQuickAdd', 'userQuickAddDone', 'wordQuickAdd', 'wordQuickAddDone', 'userDesc', 'rule_blockedUser_title',
+  'userTitle', 'twitchBlock', 'twitchBlocked', 'twitchDisconnect', 'twitchDisconnectConfirm', 'twitchLinked', 'twitchUnblockGuide',
+  'twitchResult_ok', 'twitchResult_cancelled', 'twitchResult_notFound', 'twitchResult_failed', 'userQuickAdd', 'userQuickAddDone', 'wordQuickAdd', 'wordQuickAddDone', 'userDesc', 'rule_blockedUser_title',
   'blockedTitle', 'blockedDesc', 'blockedEmpty', 'blockedUnavailable',
 ] as const;
 

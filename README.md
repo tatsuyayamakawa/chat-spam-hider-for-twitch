@@ -1,7 +1,7 @@
 # Chat Spam Hider for Twitch
 
 A Chrome extension (Manifest V3) that hides spam and repeated comments in Twitch chat — **only in your own browser**.
-No AI and no external APIs: all detection runs locally in JavaScript. Nothing is collected or sent anywhere ([Privacy Policy](PRIVACY.md)).
+No AI: all detection runs locally in JavaScript. Twitch's API is used only if you choose to also block a user on your Twitch account ([Privacy Policy](PRIVACY.md)).
 
 **Features**
 - 10 detection rules, each with its own ON/OFF: repeated phrase / word / character, partial repetition, same emote repeated, many different emotes, emote flood, text + emote repetition, same-user bursts, and ASCII art.
@@ -19,7 +19,7 @@ No AI and no external APIs: all detection runs locally in JavaScript. Nothing is
 <a id="日本語"></a>
 
 Twitchチャットの連投・スパムコメントを、**自分のブラウザ上だけで**非表示にするChrome拡張(Manifest V3)。
-AI・外部APIは使わず、すべてブラウザ内のJavaScriptで判定します。
+AIは使わず、すべてブラウザ内のJavaScriptで判定します。外部との通信は、任意の機能「Twitchでもブロック」を使う場合のTwitch APIだけです。
 
 ## 使い方
 ```sh
@@ -48,6 +48,9 @@ Chromeで `chrome://extensions` → デベロッパーモードをON → 「パ�
 - ポップアップの「NGワード」に登録した言葉を含むコメントを非表示にします(全角・半角、大文字・小文字は区別しません)。
 - 「非表示にするユーザー」に登録したユーザー名か表示名のコメントをすべて非表示にします。
 - 「非表示にしたコメント」で、開いているチャットの直近100件を確認でき、その一覧からユーザーを非表示に、コメントをNGワードに登録することもできます(メモリ上のみ。再読み込みや配信の切り替えで消えます)。
+
+## Twitchでもブロック
+「非表示にするユーザー」の「Twitchでもブロック」で、自分のTwitchアカウントのブロックに追加します。Client ID は `src/shared/twitch.ts`、Twitch開発者コンソールのリダイレクトURLには `https://<拡張機能ID>.chromiumapp.org/` を登録します。
 
 ## 言語
 日本語と英語に対応しています。表示はChromeの表示言語に自動で合わせます(日本語以外は英語)。

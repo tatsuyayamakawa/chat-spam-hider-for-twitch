@@ -12,7 +12,7 @@ cpSync('icons', 'dist/icons', { recursive: true });
 cpSync('_locales', 'dist/_locales', { recursive: true });
 
 const opts = {
-  entryPoints: { content: 'src/content/main.ts', popup: 'src/popup/popup.ts' },
+  entryPoints: { content: 'src/content/main.ts', popup: 'src/popup/popup.ts', background: 'src/background/main.ts' },
   outdir: 'dist',
   bundle: true,
   format: 'iife',

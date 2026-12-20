@@ -32,7 +32,12 @@
         <input id="user-input" type="text" maxlength="50" autocomplete="off" aria-labelledby="user-title">
         <button type="submit" data-i18n="ngAdd"></button>
       </form>
-      <ul id="user-list" class="chips"></ul>
+      <ul id="user-list" class="list rows"></ul>
+      <p class="note" id="twitch-message" role="status"></p>
+      <div id="twitch-link" hidden>
+        <span class="linked" data-i18n="twitchLinked"></span>
+        <button type="button" id="twitch-disconnect" class="danger" data-i18n="twitchDisconnect"></button>
+      </div>
     </section>
 
     <section class="card" id="preset-card">
