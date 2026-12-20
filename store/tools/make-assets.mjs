@@ -24,6 +24,8 @@ const APP = msgs('en').appName.message; // 拡張機能の名前(翻訳ファイ
 const iconB64 = readFileSync(join(ROOT, 'icons/icon128.png')).toString('base64');
 
 const PURPLE = '#7c3aed';
+// Playwright同梱以外のChromiumを使う場合は CHROMIUM_PATH で指定する
+const BROWSER = process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : { channel: 'chromium' };
 const extId = (p) => [...createHash('sha256').update(p).digest('hex').slice(0, 32)].map((c) => String.fromCharCode(97 + parseInt(c, 16))).join('');
 
 // ---------- 架空のエモート(SVG) ----------
@@ -95,7 +97,7 @@ async function renderChat(ctx, lang, withExt) {
   if (withExt) {
     // 拡張機能の外(通常ページ)なので、chrome.storage の最小スタブを用意する(設定は既定値で動く)
     await page.evaluate(() => {
-      window.chrome = { storage: { local: { get: async () => ({}), set: async () => {}, remove: async () => {} }, onChanged: { addListener() {} } } };
+      window.chrome = { storage: { local: { get: async () => ({}), set: async () => {}, remove: async () => {} }, onChanged: { addListener() {} } }, runtime: { onMessage: { addListener() {} } } };
     });
     await page.addStyleTag({ content: contentCss });
     await page.evaluate(contentJs);
@@ -153,7 +155,7 @@ const TEXT = {
     sub: 'あなたの画面だけで隠すので、配信者や他の視聴者には影響しません。',
     off: 'そのままのチャット', on: `${APP} を使うと`,
     hiddenBadge: (n) => `${n}件を非表示`,
-    rulesH: '9種類のスパムを検知', rulesSub: '繰り返し・連投・スタンプの大量投稿まで、ルールごとにON/OFFと数値を調整できます。',
+    rulesH: '10種類のスパムを検知', rulesSub: '繰り返し・連投・スタンプの大量投稿まで、ルールごとにON/OFFと数値を調整できます。',
     hide: '非表示',
     settingsH: '感度を選ぶだけ。<br>細かい調整もできます。',
     settingsB: ['「ゆるめ / 標準 / 強め」をワンタッチで切り替え', 'ルールごとにON/OFFと回数・時間を設定', '変更は自動で保存され、開いているチャットにすぐ反映'],
@@ -165,10 +167,15 @@ const TEXT = {
       ['日本語 / English', 'Chromeの表示言語に合わせて、日本語と英語で表示します。'],
     ],
     tagline: 'Twitchチャットの連投・スパムを\n自動で非表示',
+    blockH: '見たくない言葉や<br>ユーザーも非表示',
+    blockB: ['NGワードを含むコメントを非表示', '指定したユーザーのコメントを非表示', '隠したコメントを確認し、そのまま登録も'],
+    ngWords: ['ネタバレ', '宣伝'], users: ['promo_bot'],
+    hidden: [['nana', 'この後の展開ネタバレするね', 'ngWord'], ['promo_bot', 'フォロワー増やしませんか？', 'blockedUser'], ['kuro', 'ｗｗｗｗｗｗｗｗｗｗｗｗ', 'repeatChar']],
     ex: {
       repeatPhrase: ['こんにちは！こんにちは！こんにちは！'], repeatWord: ['やばい やばい やばい やばい'], repeatChar: ['ｗｗｗｗｗｗｗｗ'],
       repeatDense: ['ナイスプレイ最高ナイスプレイ！ナイスプレイ最高…'], emoteRepeat: [{ e: 'LOL', k: 6 }], emoteVariety: [{ e: 'LOL' }, { e: 'Heart' }, { e: 'Wow' }, { e: 'Cool' }, { e: 'Fire' }, { e: 'Star' }],
       emoteFlood: [{ e: 'Star', k: 12 }], mixedRepeat: ['こんにちは ', { e: 'Heart' }, ' こんにちは ', { e: 'Heart' }, ' こんにちは ', { e: 'Heart' }], userBurst: ['同じ人が30秒以内に\n同じコメントを3回'],
+      asciiArt: ['⣠⣴⣶⣦⣄<br>⣿⣿⣿⣿⣿<br>⠙⠿⣿⠿⠋'],
     },
   },
   en: {
@@ -176,7 +183,7 @@ const TEXT = {
     sub: 'Hidden on your screen only. The streamer and other viewers are unaffected.',
     off: 'Chat as it is', on: `With ${APP}`,
     hiddenBadge: (n) => `${n} hidden`,
-    rulesH: 'Catches 9 kinds of spam', rulesSub: 'From repeated text to emote floods and repeat posters. Switch each rule on or off and tune its numbers.',
+    rulesH: 'Catches 10 kinds of spam', rulesSub: 'From repeated text to emote floods and repeat posters. Switch each rule on or off and tune its numbers.',
     hide: 'Hidden',
     settingsH: 'Pick a sensitivity.<br>Fine-tune if you like.',
     settingsB: ['Switch Loose / Standard / Strict in one click', 'Turn each rule on or off and set counts and time', 'Changes save automatically and apply to the open chat right away'],
@@ -188,10 +195,15 @@ const TEXT = {
       ['日本語 / English', 'Follows your Chrome display language, in Japanese or English.'],
     ],
     tagline: 'Automatically hide spam and\nrepeated comments in Twitch chat',
+    blockH: 'Block words<br>and users too',
+    blockB: ['Hide comments containing your blocked words', 'Hide every comment from chosen users', 'Review hidden comments and block from there'],
+    ngWords: ['spoiler', 'giveaway'], users: ['promo_bot'],
+    hidden: [['nana', 'Spoiler: the final boss is...', 'ngWord'], ['promo_bot', 'Want more followers?', 'blockedUser'], ['kuro', '!!!!!!!!!!!!!!', 'repeatChar']],
     ex: {
       repeatPhrase: ['Hello! Hello! Hello!'], repeatWord: ['wow wow wow wow wow'], repeatChar: ['!!!!!!!!!!!!'],
       repeatDense: ['Nice play! Great stream! Nice play! Great stream!…'], emoteRepeat: [{ e: 'LOL', k: 6 }], emoteVariety: [{ e: 'LOL' }, { e: 'Heart' }, { e: 'Wow' }, { e: 'Cool' }, { e: 'Fire' }, { e: 'Star' }],
       emoteFlood: [{ e: 'Star', k: 12 }], mixedRepeat: ['Hello ', { e: 'Heart' }, ' Hello ', { e: 'Heart' }, ' Hello ', { e: 'Heart' }], userBurst: ['The same person posts the\nsame comment 3 times in 30 s'],
+      asciiArt: ['⣠⣴⣶⣦⣄<br>⣿⣿⣿⣿⣿<br>⠙⠿⣿⠿⠋'],
     },
   },
 };
@@ -215,22 +227,22 @@ const heroHtml = (L, offBuf, onBuf, hidden) => `<style>${BASE_CSS}
  <div class="panel"><div class="label on">${L.on}<span class="badge">${L.hiddenBadge(hidden)}</span></div><img class="shot" src="${img(onBuf)}"></div>
 </div></div>`;
 
-const RULE_ORDER = ['repeatPhrase', 'repeatWord', 'repeatChar', 'repeatDense', 'emoteRepeat', 'emoteVariety', 'emoteFlood', 'mixedRepeat', 'userBurst'];
+const RULE_ORDER = ['repeatPhrase', 'repeatWord', 'repeatChar', 'repeatDense', 'emoteRepeat', 'emoteVariety', 'emoteFlood', 'mixedRepeat', 'userBurst', 'asciiArt'];
 const rulesHtml = (L, m) => `<style>${BASE_CSS}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
-.card{background:#fff;border:1px solid #e3deec;border-radius:14px;padding:16px 18px;height:156px;display:flex;flex-direction:column}
-.card .top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px}
-.card .t{font-weight:700;font-size:18px}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-top:28px}
+.card{background:#fff;border:1px solid #e3deec;border-radius:14px;padding:14px;height:250px;display:flex;flex-direction:column}
+.card .top{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-bottom:10px;height:100px}
+.card .t{font-weight:700;font-size:17px;line-height:1.35}
 .tag{flex:none;font-size:12px;font-weight:700;background:${PURPLE};color:#fff;border-radius:999px;padding:1px 10px}
-.ex{flex:1;display:flex;align-items:center;font-size:18px;line-height:1.45;color:#3b3550;background:#f7f5fb;border-radius:10px;padding:8px 12px;overflow:hidden}
+.ex{flex:1;display:flex;align-items:center;font-size:17px;line-height:1.5;color:#3b3550;background:#f7f5fb;border-radius:10px;padding:8px 10px;overflow:hidden}
 .ex>div{width:100%}
 h1{font-size:40px}.sub{font-size:20px}
 </style><div class="wrap">
 <div class="brand"><img src="data:image/png;base64,${iconB64}">${APP}</div>
 <h1>${L.rulesH}</h1><p class="sub">${L.rulesSub}</p>
-<div class="grid">${RULE_ORDER.map((k) => `<div class="card"><div class="top"><div class="t">${m[`rule_${k}_title`].message}</div><span class="tag">${L.hide}</span></div><div class="ex"><div>${exHtml(L.ex[k])}</div></div></div>`).join('')}</div></div>`;
+<div class="grid">${RULE_ORDER.map((k) => `<div class="card"><div class="top"><span class="tag">${L.hide}</span><div class="t">${m[`rule_${k}_title`].message}</div></div><div class="ex"><div>${exHtml(L.ex[k])}</div></div></div>`).join('')}</div></div>`;
 
-const settingsHtml = (L, popBuf) => `<style>${BASE_CSS}
+const settingsHtml = (L, popBuf, h = L.settingsH, bullets = L.settingsB) => `<style>${BASE_CSS}
 .cols{display:flex;gap:64px;align-items:center;height:100%}
 .pop{width:440px;flex:none;border-radius:14px;box-shadow:0 10px 40px rgba(31,27,41,.28);overflow:hidden;border:1px solid #d9d2e8}
 .pop img{display:block;width:440px}
@@ -240,7 +252,7 @@ li{font-size:25px;line-height:1.45;padding-left:46px;position:relative}
 li:before{content:"✓";position:absolute;left:0;top:0;width:32px;height:32px;border-radius:50%;background:${PURPLE};color:#fff;font-size:20px;display:flex;align-items:center;justify-content:center}
 </style><div class="wrap" style="padding:40px 72px"><div class="cols">
 <div class="pop"><img src="${img(popBuf)}"></div>
-<div><div class="brand"><img src="data:image/png;base64,${iconB64}">${APP}</div><h1>${L.settingsH}</h1><ul>${L.settingsB.map((b) => `<li>${b}</li>`).join('')}</ul></div>
+<div><div class="brand"><img src="data:image/png;base64,${iconB64}">${APP}</div><h1>${h}</h1><ul>${bullets.map((b) => `<li>${b}</li>`).join('')}</ul></div>
 </div></div>`;
 
 const privHtml = (L) => `<style>${BASE_CSS}
@@ -274,17 +286,33 @@ async function shoot(ctx, html, w, h, path) {
   await p.close();
 }
 
-async function popupShot(lang) {
+async function popupShot(lang, demo) {
   // 実際のポップアップを拡張として読み込んで撮影する。英語は日本語の文言を除いたコピーを使う
   // (このMacのシステム言語が日本語だと、Chromeが拡張の文言に日本語を選んでしまうため)
   let ext = DIST;
   const tmp = mkdtempSync(join(tmpdir(), 'tsh-ext-'));
   if (lang === 'en') { ext = join(tmp, 'ext'); cpSync(DIST, ext, { recursive: true }); rmSync(join(ext, '_locales/ja'), { recursive: true }); ext = realpathSync(ext); }
-  const c = await chromium.launchPersistentContext(join(tmp, 'p'), { channel: 'chromium', headless: true, args: [`--disable-extensions-except=${ext}`, `--load-extension=${ext}`], viewport: { width: 1280, height: 900 } });
+  const c = await chromium.launchPersistentContext(join(tmp, 'p'), { ...BROWSER, headless: true, args: [`--disable-extensions-except=${ext}`, `--load-extension=${ext}`], viewport: { width: 1280, height: 900 } });
   const pg = await c.newPage();
   await pg.setViewportSize({ width: 440, height: 720 });
+  if (demo) {
+    // 架空の登録内容と非表示コメントを、実際のポップアップに表示させる
+    await pg.addInitScript(({ ngWords, users, hidden }) => {
+      const at = new Date(2026, 0, 1, 21, 15).getTime();
+      chrome.tabs.query = async () => [{ id: 1 }];
+      chrome.tabs.sendMessage = async () => hidden.map(([user, body, reason]) => ({ user, body, reason, at }));
+      chrome.storage.local.get = async () => ({ tshSettings: { ngWords, blockedUsers: users } });
+    }, demo);
+  }
   await pg.goto(`chrome-extension://${extId(ext)}/popup.html`);
   await pg.waitForSelector('.rule');
+  if (demo) {
+    await pg.click('#blocked summary');
+    await pg.waitForSelector('#blocked-list li');
+  } else {
+    // 感度と検知ルールが写る位置まで送る
+    await pg.evaluate(() => window.scrollTo(0, document.getElementById('preset-card').offsetTop - 10));
+  }
   await pg.bringToFront();
   await pg.waitForTimeout(300);
   const buf = await pg.screenshot({ type: 'png' });
@@ -292,7 +320,7 @@ async function popupShot(lang) {
   return buf;
 }
 
-const browser = await chromium.launch({ channel: 'chromium', headless: true });
+const browser = await chromium.launch({ ...BROWSER, headless: true });
 const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 1 });
 const out = (...p) => join(ROOT, 'store', ...p);
 for (const lang of ['ja', 'en']) {
@@ -301,10 +329,12 @@ for (const lang of ['ja', 'en']) {
   const on = await renderChat(ctx, lang, true);
   if (on.hidden !== EXPECT_HIDDEN) throw new Error(`[${lang}] 実際に隠れた件数が想定(${EXPECT_HIDDEN})と違う: ${on.hidden}`);
   const pop = await popupShot(lang);
+  const demo = await popupShot(lang, { ngWords: L.ngWords, users: L.users, hidden: L.hidden });
   await shoot(ctx, heroHtml(L, off.buf, on.buf, on.hidden), 1280, 800, out('screenshots', lang, '01-hide-spam.jpg'));
   await shoot(ctx, rulesHtml(L, m), 1280, 800, out('screenshots', lang, '02-detection-rules.jpg'));
   await shoot(ctx, settingsHtml(L, pop), 1280, 800, out('screenshots', lang, '03-settings.jpg'));
   await shoot(ctx, privHtml(L), 1280, 800, out('screenshots', lang, '04-private-and-light.jpg'));
+  await shoot(ctx, settingsHtml(L, demo, L.blockH, L.blockB), 1280, 800, out('screenshots', lang, '05-block-and-review.jpg'));
   await shoot(ctx, tileHtml(L, 440, 280, null), 440, 280, out('promo', `small-tile-${lang}.jpg`));
   await shoot(ctx, tileHtml(L, 1400, 560, on.buf), 1400, 560, out('promo', `marquee-${lang}.jpg`));
   console.log(lang, 'OK 隠れた件数:', on.hidden);

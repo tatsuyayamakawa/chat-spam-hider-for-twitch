@@ -10,4 +10,5 @@ export const SEL = {
   textFragment: '[data-a-target="chat-message-text"]',
   emoteImg: 'img.chat-line__message--emote',
   userAttr: 'data-a-user',
+  displayName: '.chat-author__display-name',
 } as const;

@@ -1,5 +1,7 @@
+import { normalize } from '../detectors/normalize';
+import { GET_BLOCKED, type BlockedMessage } from '../shared/blockedLog';
 import {
-  loadSettings, matchPreset, PRESETS, resetSettings, saveSettings, THRESHOLD_RANGE,
+  cleanNgWords, cleanUsers, loadSettings, matchPreset, PRESETS, resetSettings, saveSettings, THRESHOLD_RANGE,
   type PresetId, type Settings,
 } from '../shared/settings';
 import { RULES } from './rules';
@@ -101,6 +103,116 @@ function render(): void {
   }
 }
 
+let blockedItems: BlockedMessage[] | null = null;
+
+/** 一覧の行に置く登録ボタン。登録済みなら押せない。 */
+function quickAdd(labelKey: string, done: boolean, add: () => void): HTMLButtonElement {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'quick-add';
+  button.disabled = done;
+  button.textContent = t(done ? `${labelKey}Done` : labelKey);
+  button.addEventListener('click', () => {
+    add();
+    renderLists();
+    void persist();
+  });
+  return button;
+}
+
+/** 非表示コメントの一覧。各行から、投稿者を非表示ユーザーに、本文をNGワードに登録できる。 */
+function renderBlocked(): void {
+  const items = blockedItems;
+  $('blocked-message').textContent =
+    items === null ? t('blockedUnavailable') : items.length === 0 ? t('blockedEmpty') : '';
+  const added = new Set(settings.blockedUsers.map((u) => u.toLowerCase()));
+  const words = new Set(settings.ngWords.map(normalize));
+  const list = $('blocked-list');
+  list.replaceChildren();
+  for (const item of items ?? []) {
+    const li = document.createElement('li');
+    const meta = document.createElement('div');
+    meta.className = 'meta';
+    const who = document.createElement('span');
+    who.textContent = `${item.user} · ${new Date(item.at).toLocaleTimeString()}`;
+    const reason = document.createElement('span');
+    reason.textContent = t(`rule_${item.reason}_title`);
+    meta.append(who, reason);
+    const body = document.createElement('div');
+    body.textContent = item.body;
+
+    const actions = document.createElement('div');
+    actions.className = 'actions';
+    // コメントは長さの上限で切り詰めて登録する(部分一致なので、そのまま一致する)
+    const word = cleanNgWords([item.body])[0];
+    actions.append(
+      quickAdd('userQuickAdd', added.has(item.user), () => {
+        settings.blockedUsers = cleanUsers([...settings.blockedUsers, item.user]);
+      }),
+      quickAdd('wordQuickAdd', word === undefined || words.has(normalize(word)), () => {
+        settings.ngWords = cleanNgWords([...settings.ngWords, item.body]);
+      }),
+    );
+    li.append(meta, body, actions);
+    list.append(li);
+  }
+}
+
+/** 語句・ユーザーの登録欄。一覧の描画と追加・削除をまとめて扱う。 */
+const LISTS = [
+  { prefix: 'ng', key: 'ngWords', clean: cleanNgWords },
+  { prefix: 'user', key: 'blockedUsers', clean: cleanUsers },
+] as const;
+
+function renderLists(): void {
+  renderBlocked(); // ボタンの「登録済み」表示を合わせる
+  for (const { prefix, key } of LISTS) {
+    const list = $(`${prefix}-list`);
+    list.replaceChildren();
+    for (const value of settings[key]) {
+      const li = document.createElement('li');
+      const label = document.createElement('span');
+      label.textContent = value;
+      const remove = document.createElement('button');
+      remove.type = 'button';
+      remove.textContent = '×';
+      remove.setAttribute('aria-label', `${t('ngRemove')}: ${value}`);
+      remove.addEventListener('click', () => {
+        settings[key] = settings[key].filter((v) => v !== value);
+        renderLists();
+        void persist();
+      });
+      li.append(label, remove);
+      list.append(li);
+    }
+  }
+}
+
+/** 開いているタブのチャットから一覧を取得する。チャットが無ければnull。 */
+async function fetchBlocked(): Promise<BlockedMessage[] | null> {
+  try {
+    const [tab] = await chrome.tabs.query({ active: true, currentWindow: true });
+    if (tab?.id === undefined) return null;
+    const res = await chrome.tabs.sendMessage(tab.id, { type: GET_BLOCKED });
+    return Array.isArray(res) ? res : null;
+  } catch {
+    return null; // 対象外のページ、または未読み込み
+  }
+}
+
+let blockedShown: string | undefined;
+
+async function refreshBlocked(): Promise<void> {
+  // 操作中に行がずれて別のユーザーを登録しないよう、ポインタが一覧上にある間は更新を止める
+  if ($('blocked-list').matches(':hover')) return;
+  const items = await fetchBlocked();
+  const json = JSON.stringify(items);
+  if (json === blockedShown) return; // 変化がなければ描き直さない(スクロール位置を保つ)
+  blockedShown = json;
+  blockedItems = items;
+  renderBlocked();
+}
+
 async function init(): Promise<void> {
   document.documentElement.lang = chrome.i18n.getUILanguage();
   document.querySelectorAll<HTMLElement>('[data-i18n]').forEach((el) => {
@@ -108,6 +220,20 @@ async function init(): Promise<void> {
   });
   settings = await loadSettings();
   render();
+  renderLists();
+  for (const { prefix, key, clean } of LISTS) {
+    $(`${prefix}-form`).addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = $<HTMLInputElement>(`${prefix}-input`);
+      if (!input.value.trim()) return;
+      settings[key] = clean([...settings[key], input.value]);
+      input.value = '';
+      renderLists();
+      void persist();
+    });
+  }
+  void refreshBlocked();
+  setInterval(() => void refreshBlocked(), 2000);
   $<HTMLSelectElement>('preset').addEventListener('change', (e) => {
     const id = (e.target as HTMLSelectElement).value;
     if (id === 'custom') return;
@@ -119,6 +245,7 @@ async function init(): Promise<void> {
     if (!confirm(t('resetConfirm'))) return;
     settings = await resetSettings();
     render();
+    renderLists();
     flash(t('resetDone'));
   });
 }

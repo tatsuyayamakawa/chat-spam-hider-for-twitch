@@ -4,7 +4,8 @@ A Chrome extension (Manifest V3) that hides spam and repeated comments in Twitch
 No AI and no external APIs: all detection runs locally in JavaScript. Nothing is collected or sent anywhere ([Privacy Policy](PRIVACY.md)).
 
 **Features**
-- 9 detection rules, each with its own ON/OFF: repeated phrase / word / character, partial repetition, same emote repeated, many different emotes, emote flood, text + emote repetition, and same-user bursts.
+- 10 detection rules, each with its own ON/OFF: repeated phrase / word / character, partial repetition, same emote repeated, many different emotes, emote flood, text + emote repetition, same-user bursts, and ASCII art.
+- Your own blocked words and users, and a list of recently hidden comments in the popup (kept in memory only).
 - Adjustable thresholds and sensitivity presets (loose / standard / strict), applied instantly from the toolbar popup.
 - Lightweight: only newly added messages are checked, and hiding is done with CSS only (the DOM is never removed).
 - English and Japanese UI (follows Chrome's display language).
@@ -41,6 +42,12 @@ Chromeで `chrome://extensions` → デベロッパーモードをON → 「パ�
 | スタンプの大量投稿 | 10個以上 |
 | 文章とスタンプの繰り返し | こんにちは Kappa こんにちは Kappa … |
 | 同一ユーザーの連投 | 同じ人が30秒以内に同じ内容を3回 |
+| AA(アスキーアート) | 点字・罫線などの絵、記号を組み合わせた長文 |
+
+## NGワード・非表示ユーザー・非表示コメントの確認
+- ポップアップの「NGワード」に登録した言葉を含むコメントを非表示にします(全角・半角、大文字・小文字は区別しません)。
+- 「非表示にするユーザー」に登録したユーザー名か表示名のコメントをすべて非表示にします。
+- 「非表示にしたコメント」で、開いているチャットの直近100件を確認でき、その一覧からユーザーを非表示に、コメントをNGワードに登録することもできます(メモリ上のみ。再読み込みや配信の切り替えで消えます)。
 
 ## 言語
 日本語と英語に対応しています。表示はChromeの表示言語に自動で合わせます(日本語以外は英語)。

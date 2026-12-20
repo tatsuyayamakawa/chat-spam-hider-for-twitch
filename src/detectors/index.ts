@@ -1,7 +1,10 @@
 import type { UserHistory } from '../shared/history';
 import type { Settings } from '../shared/settings';
+import { detectAsciiArt } from './asciiArt';
+import { isBlockedUser } from './blockedUser';
 import { detectEmoteFlood, detectEmoteRepeat, detectEmoteVariety } from './emotes';
 import { detectMixedRepeat } from './mixedRepeat';
+import { containsNgWord } from './ngWord';
 import { detectRepeatChar } from './repeatChar';
 import { detectRepeatDense } from './repeatDense';
 import { detectRepeatPhrase } from './repeatPhrase';
@@ -12,7 +15,7 @@ import type { ParsedMessage } from './types';
 export type Reason =
   | 'emoteFlood' | 'emoteRepeat' | 'emoteVariety'
   | 'repeatChar' | 'repeatWord' | 'repeatPhrase' | 'repeatDense' | 'mixedRepeat'
-  | 'userBurst';
+  | 'userBurst' | 'ngWord' | 'blockedUser' | 'asciiArt';
 
 /**
  * 有効な検知を軽い順に実行し、最初に当たった理由を返す。当たらなければnull。
@@ -31,6 +34,9 @@ export function detect(msg: ParsedMessage, s: Settings, history?: UserHistory): 
     }
   }
 
+  if (isBlockedUser(msg, s.blockedUsers)) return 'blockedUser';
+  if (containsNgWord(msg.body ?? msg.text, s.ngWords)) return 'ngWord';
+
   if (msg.emoteIds.length > 0) {
     if (d.emoteFlood && detectEmoteFlood(msg, t.emoteMax)) return 'emoteFlood';
     if (d.emoteRepeat && detectEmoteRepeat(msg, t.emoteRepeat)) return 'emoteRepeat';
@@ -38,6 +44,8 @@ export function detect(msg: ParsedMessage, s: Settings, history?: UserHistory): 
   }
 
   const text = msg.text;
+  // AAは記号の連続も含むため、繰り返し判定より先に見る
+  if (d.asciiArt && detectAsciiArt(text, t.aaChars)) return 'asciiArt';
   // 短い文は繰り返し判定の対象にしない(誤検知防止と高速化)
   if (text.length >= 4) {
     if (d.repeatChar && detectRepeatChar(text, t.charRun)) return 'repeatChar';

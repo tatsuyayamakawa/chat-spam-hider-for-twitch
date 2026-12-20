@@ -8,6 +8,33 @@
 </head>
 <body>
   <main>
+    <details class="card" id="blocked">
+      <summary class="title" data-i18n="blockedTitle"></summary>
+      <p class="note" data-i18n="blockedDesc"></p>
+      <p class="note" id="blocked-message"></p>
+      <ul id="blocked-list" class="list"></ul>
+    </details>
+
+    <section class="card" aria-labelledby="ng-title">
+      <h2 id="ng-title" data-i18n="ngTitle"></h2>
+      <p class="note" data-i18n="ngDesc"></p>
+      <form id="ng-form" class="add-form">
+        <input id="ng-input" type="text" maxlength="100" autocomplete="off" aria-labelledby="ng-title">
+        <button type="submit" data-i18n="ngAdd"></button>
+      </form>
+      <ul id="ng-list" class="chips"></ul>
+    </section>
+
+    <section class="card" aria-labelledby="user-title">
+      <h2 id="user-title" data-i18n="userTitle"></h2>
+      <p class="note" data-i18n="userDesc"></p>
+      <form id="user-form" class="add-form">
+        <input id="user-input" type="text" maxlength="50" autocomplete="off" aria-labelledby="user-title">
+        <button type="submit" data-i18n="ngAdd"></button>
+      </form>
+      <ul id="user-list" class="chips"></ul>
+    </section>
+
     <section class="card" id="preset-card">
       <label class="preset-row">
         <span class="title" data-i18n="presetLabel"></span>

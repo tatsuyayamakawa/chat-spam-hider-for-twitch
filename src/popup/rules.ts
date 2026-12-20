@@ -16,6 +16,7 @@ export const RULES: Rule[] = [
   { key: 'emoteFlood', fields: ['emoteMax'] },
   { key: 'mixedRepeat', fields: ['mixedRepeat'] },
   { key: 'userBurst', fields: ['userBurstCount', 'userBurstWindowSec'] },
+  { key: 'asciiArt', fields: ['aaChars'] },
 ];
 
 /** popup.html の data-i18n で使う固定キー、およびコードから直接参照するキー。 */
@@ -23,6 +24,9 @@ export const STATIC_KEYS = [
   'pageTitle', 'rulesTitle', 'presetLabel', 'presetDesc',
   'presetLoose', 'presetStandard', 'presetStrict', 'presetCustom',
   'resetButton', 'resetConfirm', 'saved', 'resetDone',
+  'ngTitle', 'ngDesc', 'ngAdd', 'ngRemove', 'rule_ngWord_title',
+  'userTitle', 'userQuickAdd', 'userQuickAddDone', 'wordQuickAdd', 'wordQuickAddDone', 'userDesc', 'rule_blockedUser_title',
+  'blockedTitle', 'blockedDesc', 'blockedEmpty', 'blockedUnavailable',
 ] as const;
 
 /** コードが参照する全メッセージキー(ja/en の整合性テストに使う)。 */

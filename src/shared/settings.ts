@@ -1,3 +1,5 @@
+import { normalize } from '../detectors/normalize';
+
 export interface Detectors {
   repeatPhrase: boolean; // 同じ文章の繰り返し(A-1/A-4)
   repeatWord: boolean; // 同じ単語の繰り返し(A-2)
@@ -8,6 +10,7 @@ export interface Detectors {
   emoteFlood: boolean; // スタンプの大量投稿(B-3)
   mixedRepeat: boolean; // 文章とスタンプの繰り返し(A-5)
   userBurst: boolean; // 同一ユーザーの連投(C)
+  asciiArt: boolean; // アスキーアート
 }
 
 export interface Thresholds {
@@ -21,23 +24,50 @@ export interface Thresholds {
   mixedRepeat: number; // 文章+スタンプの並びがN回以上繰り返し
   userBurstCount: number; // 同一ユーザーが同じ内容をN回以上投稿(N回目から非表示)
   userBurstWindowSec: number; // 連投とみなす時間窓(秒)
+  aaChars: number; // AA用の文字(点字・罫線・ブロック等)がN個以上
+}
+
+/** ユーザー指定の一覧を整える(先頭の@を除き、表記ゆれの重複をまとめる)。 */
+export function cleanUsers(users: unknown[]): string[] {
+  return cleanNgWords(users.map((u) => (typeof u === 'string' ? u.trim().replace(/^[@＠]+/, '') : u)));
 }
 
 export interface Settings {
   detectors: Detectors;
   thresholds: Thresholds;
+  /** 含むコメントを隠す語句(ユーザー登録)。 */
+  ngWords: string[];
+  /** コメントをすべて隠すユーザー(ログイン名または表示名)。 */
+  blockedUsers: string[];
+}
+
+export const NG_WORD_MAX_LENGTH = 100;
+export const NG_WORDS_MAX = 200;
+
+/** 前後の空白・空文字・表記ゆれの重複を除き、件数と長さを上限内に収める。 */
+export function cleanNgWords(words: unknown[]): string[] {
+  const byKey = new Map<string, string>();
+  for (const w of words) {
+    if (typeof w !== 'string') continue;
+    const word = w.trim().slice(0, NG_WORD_MAX_LENGTH);
+    const key = normalize(word);
+    if (key && !byKey.has(key)) byKey.set(key, word);
+  }
+  return [...byKey.values()].slice(0, NG_WORDS_MAX);
 }
 
 export const DEFAULT_SETTINGS: Settings = {
   detectors: {
     repeatPhrase: true, repeatWord: true, repeatChar: true, repeatDense: true,
-    emoteRepeat: true, emoteVariety: true, emoteFlood: true, mixedRepeat: true, userBurst: true,
+    emoteRepeat: true, emoteVariety: true, emoteFlood: true, mixedRepeat: true, userBurst: true, asciiArt: true,
   },
   thresholds: {
     phraseRepeat: 3, wordRepeat: 4, charRun: 8, denseRatioPct: 50,
     emoteRepeat: 5, emoteVarietyKinds: 6, emoteMax: 10, mixedRepeat: 3,
-    userBurstCount: 3, userBurstWindowSec: 30,
+    userBurstCount: 3, userBurstWindowSec: 30, aaChars: 15,
   },
+  ngWords: [],
+  blockedUsers: [],
 };
 
 /** 設定画面の入力範囲。保存値の検証(sanitize)にも使う。 */
@@ -52,6 +82,7 @@ export const THRESHOLD_RANGE: Record<keyof Thresholds, { min: number; max: numbe
   mixedRepeat: { min: 2, max: 10 },
   userBurstCount: { min: 2, max: 10 },
   userBurstWindowSec: { min: 5, max: 300 },
+  aaChars: { min: 5, max: 100 },
 };
 
 /**
@@ -64,7 +95,7 @@ export const PRESETS: Record<PresetId, { thresholds: Thresholds }> = {
     thresholds: {
       phraseRepeat: 4, wordRepeat: 5, charRun: 12, denseRatioPct: 60,
       emoteRepeat: 7, emoteVarietyKinds: 8, emoteMax: 15, mixedRepeat: 4,
-      userBurstCount: 4, userBurstWindowSec: 20,
+      userBurstCount: 4, userBurstWindowSec: 20, aaChars: 30,
     },
   },
   standard: { thresholds: DEFAULT_SETTINGS.thresholds },
@@ -72,7 +103,7 @@ export const PRESETS: Record<PresetId, { thresholds: Thresholds }> = {
     thresholds: {
       phraseRepeat: 2, wordRepeat: 3, charRun: 5, denseRatioPct: 40,
       emoteRepeat: 3, emoteVarietyKinds: 4, emoteMax: 6, mixedRepeat: 2,
-      userBurstCount: 2, userBurstWindowSec: 60,
+      userBurstCount: 2, userBurstWindowSec: 60, aaChars: 8,
     },
   },
 };
@@ -108,6 +139,8 @@ export function sanitizeSettings(raw: unknown): Settings {
       }
     }
   }
+  if (Array.isArray(raw.ngWords)) out.ngWords = cleanNgWords(raw.ngWords);
+  if (Array.isArray(raw.blockedUsers)) out.blockedUsers = cleanUsers(raw.blockedUsers);
   return out;
 }
 

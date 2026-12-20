@@ -36,7 +36,7 @@
     "message": "Reset settings"
   },
   "resetConfirm": {
-    "message": "Reset all settings to their defaults?"
+    "message": "Reset all settings (including blocked words and users) to their defaults?"
   },
   "saved": {
     "message": "Saved"
@@ -157,5 +157,65 @@
   },
   "field_userBurstWindowSec_unit": {
     "message": "seconds"
+  },
+  "ngTitle": {
+    "message": "Blocked words"
+  },
+  "ngDesc": {
+    "message": "Hides comments containing any of these words. Case and full/half width are ignored."
+  },
+  "ngAdd": {
+    "message": "Add"
+  },
+  "ngRemove": {
+    "message": "Remove"
+  },
+  "rule_ngWord_title": {
+    "message": "Blocked word"
+  },
+  "blockedTitle": {
+    "message": "Hidden comments"
+  },
+  "blockedDesc": {
+    "message": "The latest 100 from the chat you have open. Cleared when you reload the page or switch streams."
+  },
+  "blockedEmpty": {
+    "message": "Nothing yet."
+  },
+  "blockedUnavailable": {
+    "message": "Open this on a tab with Twitch chat. If chat is already open, reload the page."
+  },
+  "userTitle": {
+    "message": "Blocked users"
+  },
+  "userDesc": {
+    "message": "Hides every comment from these users. Enter a username or display name."
+  },
+  "rule_blockedUser_title": {
+    "message": "Blocked user"
+  },
+  "rule_asciiArt_title": {
+    "message": "ASCII art"
+  },
+  "rule_asciiArt_desc": {
+    "message": "Pictures drawn with braille or box characters, and long comments made of mixed symbols."
+  },
+  "field_aaChars_label": {
+    "message": "Art characters"
+  },
+  "field_aaChars_unit": {
+    "message": "or more"
+  },
+  "userQuickAdd": {
+    "message": "Block this user"
+  },
+  "userQuickAddDone": {
+    "message": "User blocked"
+  },
+  "wordQuickAdd": {
+    "message": "Block this comment"
+  },
+  "wordQuickAddDone": {
+    "message": "Comment blocked"
   }
 }
